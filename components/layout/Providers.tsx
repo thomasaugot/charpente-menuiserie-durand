@@ -18,24 +18,25 @@ interface ProvidersProps {
   footer: ReactNode
 }
 
-// The whole client-side provider tree, mounted once by app/layout.tsx.
+// The whole client-side provider tree, mounted once by app/layout.tsx, in the canonical
+// order of 04-CLIENT_SERVER (AppReady > Scroll > Transition > MotionPreference).
 // Navbar and Footer are passed in as props (they are built by the Server Component layout)
 // and rendered here as siblings of PageShell, inside the providers so they can use them.
 export function Providers({ children, navbar, footer }: ProvidersProps) {
   return (
     <AppReadyProvider>
-      <MotionPreferenceProvider>
-        <ScrollProvider>
-          <TransitionProvider>
+      <ScrollProvider>
+        <TransitionProvider>
+          <MotionPreferenceProvider>
             <PageLoader />
             {navbar}
             <PageShell>{children}</PageShell>
             {footer}
             <Toaster />
             <LiveRegion />
-          </TransitionProvider>
-        </ScrollProvider>
-      </MotionPreferenceProvider>
+          </MotionPreferenceProvider>
+        </TransitionProvider>
+      </ScrollProvider>
     </AppReadyProvider>
   )
 }

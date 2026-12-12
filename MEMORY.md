@@ -44,6 +44,7 @@
 ## Design System
 Values live in `styles/theme.css`, never copy hex or sizes here, they drift.
 - Fonts: Gotham Nights (body, `font-sans`), Dosis (headings, navigation, forms, `font-display`), Roboto Mono (small technical accents). Loaded with `next/font/local` from `public/assets/fonts`.
+- One light theme only: no dark mode, so theme.css has no dark block (03-CSS_TOKENS).
 - Palette intent: primary orange = actions and highlights, yellow = stars, dark grey = text and dark sections, white = page and text on dark.
 - The floating pill navbar, frosted glass cards and the brick texture are the look of the old site, kept as it was.
 - No accent lines in the design (the decorative underlines of the old titles were removed in the refactor).
@@ -74,6 +75,15 @@ Values live in `styles/theme.css`, never copy hex or sizes here, they drift.
 ## Opt-in components
 - None (no scroll-to-top, no parallax).
 
+## Testers (.claude/agents/)
+- Shared brief: `_tester-brief.md` (local dev server only, EmailJS intercepted in every context).
+- martine: retired homeowner in Pontchâteau, carport + terrasse, phone, non-technical.
+- camille: first-time project owner near Saint-Nazaire, extension ossature + combles, laptop then phone, compares firms in detail.
+- patrick: maître d'oeuvre in Guérande, subcontracts frames, farm hangar, tablet then small laptop, expert.
+- graham: British retiree near La Roche-Bernard (56), old oak frame, basic French, zoom 150%, keyboard.
+- el-rompedor: breaker (routes, redirects, widths, animations under stress, hostile form input).
+- el-critico: design critic (Opus), reads the house rules and the rejected directions.
+
 ## Session Log
 - 2026-12-12 : JavaScript to TypeScript refactor onto the house architecture (three phases: structure and conversion, UI rebuild, cleanup and audit). Look, copy, SEO metadata, URLs and redirects unchanged.
 
@@ -89,9 +99,9 @@ Values live in `styles/theme.css`, never copy hex or sizes here, they drift.
 - 2026-12-12 : The footer year is computed in the Server Component layout and passed as a prop (no clock read during a client render). It refreshes at each deploy.
 
 ## Deviations from spec
-- `lib/fonts.ts` has no `"use client"` (the layout, a Server Component, reads `.variable`). Documented in the file.
-- The EmailJS send key is a public identifier kept in `config/app.config.ts` (it ships to the browser anyway).
+- Fonts are defined with next/font/local directly in `app/layout.tsx` (03-CSS_TOKENS pattern); `lib/fonts.ts` was removed (lib/ is client-only, 04-CLIENT_SERVER).
+- EmailJS settings come only from NEXT_PUBLIC_SERVICE_ID / NEXT_PUBLIC_TEMPLATE_ID / NEXT_PUBLIC_PUBLIC_KEY, with no fallback; a missing one makes the send fail with an error naming it (11-SECURITY). The hardcoded send key was removed: the env public key is used for init and send.
 
 ## Known issues / TODO
-- The contact form posts from the browser with no server-side rate limit or honeypot of its own (EmailJS limits apply). Moving it to a server route would be a separate piece of work.
+- The contact form posts from the browser (no API route): honeypot and length caps are checked client-side, rate limiting is EmailJS's own. A server route with an IP rate limit would be a separate piece of work.
 - No unit or E2E tests exist in this project yet.

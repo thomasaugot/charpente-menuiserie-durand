@@ -1,5 +1,3 @@
-"use client"
-
 import { forwardRef, type InputHTMLAttributes } from "react"
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -23,10 +21,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <div>
       <div
         className={`field-line flex flex-col border-b-2 transition-colors duration-300 ${
-          error ? "border-danger" : "border-text/20"
+          error ? "border-danger" : "border-field-border"
         }`}
       >
-        <label htmlFor={name} className="font-display text-text/70 tracking-wide">
+        <label htmlFor={name} className="font-display text-text-muted">
           {label}
         </label>
         <input
@@ -40,7 +38,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         />
       </div>
       {error && (
-        <p id={errorId} role="alert" className="text-body-sm text-danger mt-1">
+        <p id={errorId} role="alert" className="text-body-sm font-display text-danger mt-1">
           {error}
         </p>
       )}

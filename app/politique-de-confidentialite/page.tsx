@@ -1,7 +1,17 @@
-import { LegalDocument } from "@/components/pages/legal/LegalDocument"
-import { privacyPolicy } from "@/constants/legal.constants"
+import type { Metadata } from "next"
+import { LegalClient } from "@/components/pages/legal/LegalClient"
+import { appConfig } from "@/config/app.config"
+import { LEGAL_META_DESCRIPTIONS, privacyPolicy } from "@/constants/legal.constants"
+import { generatePageMetadata } from "@/utils/seo-utils"
 
-// /politique-de-confidentialite: privacy policy (Server Component, text lives in constants)
+// Title, description and canonical URL of the page, built by the shared SEO helper (10-SEO)
+export const metadata: Metadata = generatePageMetadata({
+  title: privacyPolicy.title,
+  description: LEGAL_META_DESCRIPTIONS.privacy,
+  canonical: `${appConfig.siteUrl}/politique-de-confidentialite`,
+})
+
+// Privacy policy page (Server Component): the shared legal layout with its text
 export default function PrivacyPolicyPage() {
-  return <LegalDocument content={privacyPolicy} />
+  return <LegalClient content={privacyPolicy} />
 }

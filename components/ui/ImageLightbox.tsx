@@ -1,8 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useId } from "react"
 import { Modal } from "@/components/ui/Modal"
 import { LightboxViewer } from "@/components/ui/LightboxViewer"
+import { LIGHTBOX_LABELS } from "@/constants/ui.constants"
+import { useLightboxRenderedIndex } from "@/hooks/useLightboxRenderedIndex"
 
 interface ImageLightboxProps {
   images: string[]
@@ -16,30 +18,26 @@ interface ImageLightboxProps {
 
 // Full-screen photo viewer shared by the home gallery and the service pages.
 // The dialog (focus trap, Escape, top layer) is the Modal; the content is the LightboxViewer.
+// useLightboxRenderedIndex keeps the photo on screen during the closing animation.
+// Charcoal ground (the footer colour), staged open / close (choreography="lightbox").
 export function ImageLightbox({ images, activeIndex, altPrefix, onChange, onClose }: ImageLightboxProps) {
-  // Index the viewer is showing. It lags behind activeIndex on close: the parent sets
-  // activeIndex to null at once, but the photo must stay on screen while the dialog fades
-  // out. It is cleared by the Modal once the fade is over.
-  const [renderedIndex, setRenderedIndex] = useState<number | null>(null)
-  if (activeIndex !== null && activeIndex !== renderedIndex) setRenderedIndex(activeIndex)
-
-  // During the closing fade the viewer is still mounted: its arrow keys and swipes must not
-  // reopen the lightbox
-  const handleChange = (index: number) => {
-    if (activeIndex === null) return
-    onChange(index)
-  }
+  const { renderedIndex, handleChange, handleClosed } = useLightboxRenderedIndex(activeIndex, onChange)
+  // Id of the dialog: the open / close / slide animations find it (and the photo inside) by it
+  const dialogId = useId()
 
   return (
     <Modal
       isOpen={activeIndex !== null}
       onClose={onClose}
-      title="Galerie photo"
-      className="bg-ink/95 backdrop-blur-xl"
-      onClosed={() => setRenderedIndex(null)}
+      title={LIGHTBOX_LABELS.dialog}
+      id={dialogId}
+      choreography="lightbox"
+      className="bg-text"
+      onClosed={handleClosed}
     >
       {renderedIndex !== null && (
         <LightboxViewer
+          dialogId={dialogId}
           images={images}
           activeIndex={renderedIndex}
           altPrefix={altPrefix}

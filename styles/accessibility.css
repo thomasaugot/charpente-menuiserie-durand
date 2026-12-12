@@ -8,25 +8,27 @@ html, * { -webkit-tap-highlight-color: transparent; }
 /* Keyboard focus ring: on EVERY interactive element, shown for keyboard users only */
 .keyboard-focus-ring:focus { outline: none; }
 .keyboard-focus-ring:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+  /* primary-hover, not primary: a focus ring needs 3:1 against every ground it sits on (white,
+     the brick texture, the dark footer). Its value is the one orange that passes on all of them. */
+  outline: var(--focus-ring-width) solid var(--color-primary-hover);
+  outline-offset: var(--focus-ring-offset);
   border-radius: var(--radius-sm);
 }
 
 /* Fields never get a ring: focus is the field's OWN edge turning primary and thicker */
 .field-line:focus-within {
-  border-bottom-color: var(--color-primary);
-  box-shadow: 0 1px 0 0 var(--color-primary);
+  border-bottom-color: var(--color-primary-hover);
+  box-shadow: 0 var(--field-focus-extra) 0 0 var(--color-primary-hover);
 }
-.field-line:focus-within > label { color: var(--color-primary); }
+.field-line:focus-within > label { color: var(--color-primary-text); }
 .field-line .keyboard-focus-ring:focus-visible { outline: none; }
 
 /* Touch targets: decided by the INPUT, not the width */
 @media (pointer: coarse) {
   button, [role="button"], a,
   input[type="checkbox"], input[type="radio"] {
-    min-height: 44px;
-    min-width: 44px;
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
   }
 }
 
@@ -36,28 +38,4 @@ html { scroll-padding-top: var(--navbar-height); }
 /* Panels that scroll above the page must not scroll the page behind them */
 dialog, [data-scroll-panel] { overscroll-behavior: contain; }
 
-/* Skip link: first focusable element of the page, visible only when focused */
-.skip-link {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: var(--z-loader);
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: var(--font-weight-semibold);
-  transform: translateY(-200%);
-}
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
-
-/* Text for screen readers only */
-.sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
-}
+/* Text for screen readers only: Tailwind's own sr-only utility (same rules), not redefined here */

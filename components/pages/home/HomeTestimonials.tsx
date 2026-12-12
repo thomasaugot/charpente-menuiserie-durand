@@ -1,63 +1,46 @@
-"use client"
-
 import { HomeGoogleWidget } from "@/components/pages/home/HomeGoogleWidget"
 import { HomeTestimonialItem } from "@/components/pages/home/HomeTestimonialItem"
-import { avis } from "@/constants/testimonials.constants"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initScrollReveal } from "@/utils/animations/scroll-reveal"
+import { TESTIMONIALS_COPY, TESTIMONIALS_THREAD, avis } from "@/constants/testimonials.constants"
 
-// How many times the list of reviews is repeated so the sliding band never shows an empty end
-const MARQUEE_COPIES = [0, 1, 2, 3]
-
-// "Ils nous ont fait confiance": a band of review cards sliding endlessly over a wood photo
-// (CSS animation, pauses on hover), then the link to the Google reviews.
+// "Ce que disent nos clients" as a conversation: each review is a message bubble, one after
+// the other, alternating left and right like a chat thread, on the brick ground (white bubbles; between the white projects and the white contact
+// section right after it).
+//
+// Layout:
+// - Title, number of reviews and the Google link on top.
+// - Then the thread (four reviews, TESTIMONIALS_THREAD), max 56rem wide: bubbles at most ~36rem wide, odd ones on the left, even
+//   ones on the right (all on the left on phones).
 export function HomeTestimonials() {
-  const { preference } = useMotionPreference()
-  const rootRef = useGSAPAnimations<HTMLElement>(
-    () => ({ critical: [(root) => initScrollReveal(root, preference === "reduced", { y: 16, duration: 0.4 })] }),
-    [preference],
-  )
+  // The four reviews of the thread, in TESTIMONIALS_THREAD order
+  const thread = TESTIMONIALS_THREAD.flatMap((author) => avis.filter((item) => item.author === author))
 
   return (
-    <section
-      ref={rootRef}
-      id="testimonials"
-      aria-labelledby="testimonials-title"
-      className="relative overflow-hidden py-24 lg:py-32"
-    >
-      <div aria-hidden="true" className="wood-bg absolute inset-0" />
-      <div aria-hidden="true" className="from-ink/32 via-ink/26 to-ink/22 absolute inset-0 bg-linear-to-b" />
-
-      <div className="relative z-10">
-        <div className="mx-auto mb-16 w-full max-w-350 px-8 md:px-16 lg:px-24">
-          <h2 id="testimonials-title" aria-label="Ils nous ont fait confiance" className="text-section-title text-paper">
-            <span aria-hidden="true" className="text-initial text-paper/80">I</span>
-            <span aria-hidden="true">ls nous ont fait confiance</span>
-          </h2>
-        </div>
-
-        <div className="marquee-track mb-16 overflow-hidden">
-          <div className="animate-marquee-left flex w-max gap-4 px-4">
-            {MARQUEE_COPIES.map((copy) =>
-              avis.map((item, index) => (
-                <HomeTestimonialItem
-                  key={`${copy}-${index}`}
-                  text={item.text}
-                  author={item.author}
-                  date={item.date}
-                  isDuplicate={copy > 0}
-                />
-              )),
-            )}
+    <section id="testimonials" aria-labelledby="testimonials-title" className="brick-bg px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div data-anim="scroll-reveal" className="invisible mb-14 flex flex-col items-start gap-5">
+          <div>
+            <h2 id="testimonials-title" className="text-title font-sans [word-spacing:-0.12em] text-text">
+              {TESTIMONIALS_COPY.title}
+            </h2>
           </div>
+          <p className="text-lead font-display text-text-muted">
+            {avis.length} {TESTIMONIALS_COPY.countSuffix}
+          </p>
+          <HomeGoogleWidget />
         </div>
 
-        <div className="mx-auto flex w-full max-w-350 justify-center px-8 lg:px-24">
-          <div data-anim="scroll-reveal" className="invisible">
-            <HomeGoogleWidget />
-          </div>
-        </div>
+        {/* The thread keeps a narrower column so the bubbles alternate left / right */}
+        <ul className="flex max-w-4xl flex-col gap-6">
+          {thread.map((item, index) => (
+            <li
+              key={item.author}
+              data-anim="scroll-reveal"
+              className={`invisible max-w-[36rem] ${index % 2 === 1 ? "md:self-end" : "md:self-start"}`}
+            >
+              <HomeTestimonialItem text={item.text} author={item.author} date={item.date} side={index % 2 === 1 ? "right" : "left"} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

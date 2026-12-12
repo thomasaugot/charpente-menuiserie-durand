@@ -15,15 +15,10 @@ export const ADDRESS: Address = {
   full: "Z.A. la Pommeraie, Rue des Indes, 44780 Missillac",
 };
 
-// Opening hours, one entry per day of the week.
+// Opening hours, grouped (weekdays / weekend). One time format on the whole site: "8h00 - 18h30".
 export const HOURS: OpeningHours[] = [
-  { day: "Lundi",    time: "08h00 - 18h30" },
-  { day: "Mardi",    time: "08h00 - 18h30" },
-  { day: "Mercredi", time: "08h00 - 18h30" },
-  { day: "Jeudi",    time: "08h00 - 18h30" },
-  { day: "Vendredi", time: "08h00 - 18h30" },
-  { day: "Samedi",   time: "Fermé" },
-  { day: "Dimanche", time: "Fermé" },
+  { day: "Lundi - Vendredi",  time: "8h00 - 18h30" },
+  { day: "Samedi - Dimanche", time: "Fermé" },
 ];
 
 // Social network pages.
@@ -33,5 +28,51 @@ export const SOCIAL: SocialLinks = {
 };
 
 // Google Business reviews page, opened by the "Donnez votre avis" widget of the testimonials.
-export const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?sca_esv=601739216&rlz=1C1ONGR_frFR1029FR1030&tbm=lcl&sxsrf=ACQVn0-fWAj5KZ3_YMpjnAs56s2pPg6k0w:1706281887129&q=Charpente+Menuiserie+Durand+Reviews&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NLSwsDC1NLIwszAzMTM0NDA12MDI-IpR2TkjsaggNa8kVcE3Na80szi1KDNVwaW0KDEvRSEotSwztbx4ESsxqgAd6xn9ZgAAAA&rldimm=1188859286864611050&hl=en-FR&sa=X&ved=2ahUKEwjahpOuq_uDAxVmbKQEHTqqAiEQ9fQKegQIRBAF&biw=1366&bih=607&dpr=1#lkt=LocalPoiReviews&lrd=0x480f89d613b78025:0x107fad38f97d46ea,3,,,,";
+// Stable place link built from the CID of the Google Business listing of the company
+// (the old search-result URL carried session parameters and could stop working).
+// Average rating of the Google Business listing (checked on Google Maps, Dec 2026).
+// Update it here if it changes: the home hero shows it.
+export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=1188859286864611050";
+
+// Reassurance lines approved by the owner (free quote, ten-year insurance). Nothing else may
+// be promised here (no delays, zones or prices): every page shows these exact words.
+export const REASSURANCE = {
+  // Contact section, above the submit button
+  contactQuote: "Devis gratuit, sans engagement.",
+  contactInsurance: "Entreprise couverte par l'assurance décennale.",
+  // Service pages, next to the quote button and the phone number
+  quote: "Devis gratuit",
+  insurance: "Assurance décennale",
+} as const;
+
+// Copy of the contact section of the home page (components/pages/home/HomeContact.tsx)
+export const CONTACT_SECTION = {
+  eyebrow: "Contactez-nous",
+  title: "Un projet en tête ? Parlons-en !",
+  lead: "Obtenez un devis gratuit et personnalisé pour votre projet",
+  hoursTitle: "Horaires",
+  phoneSentence: "Nous sommes également joignables par téléphone au :",
+  formTitle: "Besoin d'un renseignement ? Laissez-nous un message !",
+  // Dark panel next to the form
+  infoTitle: "Nous joindre",
+  emailLabel: "Email",
+  addressLabel: "Atelier",
+  phoneLabel: "Téléphone",
+  // Area of work, from the "Qui sommes-nous ?" copy
+  zoneLabel: "Zone d'intervention",
+  zone: "Autour de Missillac et Pontchâteau, jusqu'à Nantes et dans toute la Loire-Atlantique",
+}
+
+// Search-engine and share-card copy of the /contact page
+export const CONTACT_METADATA = {
+  title: "Contact et devis gratuit | Charpente Menuiserie Durand, Missillac",
+  description:
+    "Contactez Charpente Menuiserie Durand à Missillac (44) : téléphone, email, adresse de l'atelier et formulaire de demande de devis gratuit.",
+  path: "/contact",
+}
+
+// The two social networks, in display order, with their accessible names
+export const SOCIAL_NETWORKS = [
+  { key: "facebook", label: "Facebook", href: SOCIAL.facebook },
+  { key: "instagram", label: "Instagram", href: SOCIAL.instagram },
+] as const

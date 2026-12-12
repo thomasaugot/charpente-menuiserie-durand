@@ -1,55 +1,42 @@
-"use client"
-
 import { IconArrowRight } from "@/components/ui/Icons"
 import { TransitionLink } from "@/components/ui/TransitionLink"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initScrollReveal } from "@/utils/animations/scroll-reveal"
+import { SERVICE_PAGE_COPY } from "@/constants/service-page.constants"
 import type { ServiceCard } from "@/types/service"
 
-// "Découvrez tous nos services": links to every OTHER service, two columns, at the bottom of a
-// service page. Renders nothing when there is no other service.
+// "Découvrez nos autres services", built like the contact block of the home page (the one
+// Thomas kept): one white block with a soft shadow on the page ground, split in two.
+// - Side strip (brick wall, 4 columns from lg): the title and one line under it.
+// - Main part (white, 8 columns from lg): the other service names in 2 columns, each with a
+//   small orange arrow; hover turns the name orange and slides the arrow.
+// Phones: the strip on top, the names in one column below. No photos, calm colours.
+// Renders nothing when there is no other service.
 export function ServiceRelated({ serviceCards }: { serviceCards: ServiceCard[] }) {
-  const { preference } = useMotionPreference()
-  const rootRef = useGSAPAnimations<HTMLElement>(
-    () => ({
-      critical: [(root) => initScrollReveal(root, preference === "reduced", { y: 10, duration: 0.25, stagger: 0.03 })],
-    }),
-    [preference],
-  )
-
   if (serviceCards.length === 0) return null
 
   return (
-    <section
-      ref={rootRef}
-      aria-labelledby="related-services-title"
-      className="mx-auto w-full max-w-350 px-6 pb-24 md:px-12 lg:px-20"
-    >
-      <div className="border-text/10 mb-10 border-t pt-14">
-        <h2
-          id="related-services-title"
-          aria-label="Découvrez tous nos services"
-          className="text-section-title text-text"
-        >
-          <span aria-hidden="true" className="text-initial text-primary">D</span>
-          <span aria-hidden="true">écouvrez tous nos services</span>
-        </h2>
-      </div>
+    <section aria-labelledby="related-services-title" className="bg-bg w-full px-6 py-24 lg:px-12">
+      <div data-anim="scroll-reveal" className="bg-paper invisible mx-auto grid max-w-7xl shadow-xl lg:grid-cols-12">
+        <div className="brick-bg p-8 md:p-12 lg:col-span-4">
+          <h2 id="related-services-title" className="text-title text-text mb-5 font-sans [word-spacing:-0.12em]">
+            {SERVICE_PAGE_COPY.relatedTitle}
+          </h2>
+          <p className="text-lead text-text-muted">{SERVICE_PAGE_COPY.relatedLead}</p>
+        </div>
 
-      <ul className="grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
-        {serviceCards.map((item) => (
-          <li key={item.slug} data-anim="scroll-reveal" className="invisible">
-            <TransitionLink
-              href={`/services/${item.slug}`}
-              className="keyboard-focus-ring group border-text/15 text-text/80 hover:text-primary flex items-center justify-between border-b py-3 transition-colors duration-200"
-            >
-              <span className="text-lead font-display">{item.title}</span>
-              <IconArrowRight size={18} className="text-text/45 group-hover:text-primary transition-all duration-200 group-hover:translate-x-1" />
-            </TransitionLink>
-          </li>
-        ))}
-      </ul>
+        <ul className="grid content-center gap-x-10 gap-y-2 p-8 md:grid-cols-2 md:p-12 lg:col-span-8">
+          {serviceCards.map((item) => (
+            <li key={item.slug}>
+              <TransitionLink
+                href={`/services/${item.slug}`}
+                className="keyboard-focus-ring group text-card-title text-text hover:text-primary-text flex items-center justify-between gap-4 py-3 transition-colors duration-200"
+              >
+                <span>{item.title}</span>
+                <IconArrowRight className="text-primary size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

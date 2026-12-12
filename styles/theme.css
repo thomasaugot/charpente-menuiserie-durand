@@ -11,19 +11,30 @@
   --color-surface:       #ffffff;   /* cards, panels */
   --color-surface-2:     #f5f5f5;   /* subtle second surface (fields, hover) */
   --color-border:        #d3d3d3;   /* hairlines and field borders */
-  --color-text:          #3b3b3b;   /* body text (the old "dark grey") */
-  --color-text-muted:    #6b6b6b;   /* secondary text, 5:1 on white */
-  --color-text-subtle:   #767676;   /* tertiary text, 4.5:1 on white */
-  --color-primary:       #f37139;   /* brand orange */
-  --color-primary-hover: #ea580c;   /* orange on hover */
-  --color-on-primary:    #ffffff;   /* text and icons ON a primary background */
+  --color-text:          #2e2e2e;   /* body text: darker than the old #3b3b3b so the light Dosis reads (Dec 2026) */
+  /* Contrast pass (WCAG AA, Dec 2026). Every text pair was computed against the lightest AND
+     the darkest ground it sits on: white, the brick texture (worst spot #e1e1e1), the dark
+     sections (#3b3b3b, up to #494949 under the brick overlay). Hue never changed, only lightness. */
+  --color-text-muted:    #4f4f4f;   /* secondary text: 6.7:1 on white, 5.1:1 on the brick texture (was #6b6b6b, 4.1:1 there) */
+  --color-text-subtle:   #626262;   /* tertiary text and placeholders: 6.1:1 on white, 4.7:1 on the brick (was #767676, 3.5:1 there) */
+  --color-field-border:  #767676;   /* edge of a form field: 4.5:1 on white, 3.5:1 on the brick (was text at 20% = 1.4:1) */
+  --color-primary:       #f2692e;   /* brand orange for fills and big shapes: 3.0:1 on white as a UI part (was #f37139, 2.9:1) */
+  --color-primary-hover: #ec510e;   /* orange on hover; also the keyboard focus ring: 3.5:1 on white, 3.1:1 on the dark footer, the
+                                       only window where one colour passes on both grounds (was #ea580c) */
+  --color-primary-text:  #cc4a0c;   /* orange for SMALL text on a LIGHT surface (kickers, active and hovered links): a vivid burnt
+                                       orange, 4.6:1 on white, about 3.5:1 on the brick's lightest spot. Replaced the muddy rust #ab3b0a,
+                                       rejected by Thomas as washed out (Dec 2026) */
+  --color-primary-light: #ff7a33;   /* orange for SMALL text on a DARK surface (footer titles, hovered links, services kicker): the
+                                       brand hue at full saturation, a touch brighter, 5.2:1 on the charcoal sections (was the washed-out
+                                       peach #f7a682, rejected by Thomas Dec 2026) */
+  --color-on-primary:    #ffffff;   /* text and icons ON a primary background: white, as Thomas asked (Dec 2026). 3.0:1 on primary: AA only for large text */
   --color-secondary:     #ffbf00;   /* brand yellow (stars, accents) */
-  --color-ink:           #000000;   /* pure black: gradients, deep overlays */
+  --color-ink:           #141414;   /* near-black: deep overlays, dark toasts (never pure black) */
   --color-paper:         #ffffff;   /* pure white: text on dark sections */
-  --color-danger:        #c62828;   /* form errors */
+  --color-danger:        #b71c1c;   /* form errors: 5.0:1 on the brick, 6.6:1 with white text on it (was #c62828, 4.3:1 on the brick) */
   --color-success:       #1f7a3d;   /* form success */
 
-  /* Fonts — the CSS variables come from lib/fonts.ts (next/font/local) */
+  /* Fonts — the CSS variables come from app/layout.tsx (next/font/local) */
   --font-sans:    var(--font-gotham), system-ui, sans-serif;       /* body: Gotham Nights */
   --font-display: var(--font-dosis), system-ui, sans-serif;        /* headings, UI: Dosis */
   --font-mono:    var(--font-roboto-mono), ui-monospace, monospace;
@@ -43,16 +54,20 @@
   --shadow-custom-medium: 0 4px 8px rgba(0, 0, 0, 0.2);
   --shadow-custom-dark:   0 8px 16px rgba(0, 0, 0, 0.4);
 
+  /* Soft white halo behind the dark hero text, so it stays readable over the rafters */
+  --text-shadow-hero-light: 0 0 18px rgba(255, 255, 255, 0.9), 0 0 4px rgba(255, 255, 255, 0.7);
+
   /* Soft shadows under the frosted-glass cards, the navbar pill and its dropdown */
   --shadow-glass:       0 12px 32px rgba(0, 0, 0, 0.2);    /* contact cards, scrolled navbar */
   --shadow-glass-soft:  0 10px 28px rgba(0, 0, 0, 0.16);   /* navbar pill at the top of the page */
   --shadow-glass-faint: 0 10px 28px rgba(0, 0, 0, 0.12);   /* testimonial cards, Google widget */
+  --shadow-raised:      0 32px 64px -12px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.18);   /* contact block laid over the brick band (/contact) */
   --shadow-menu:        0 14px 36px rgba(0, 0, 0, 0.2);    /* services dropdown of the navbar */
 }
 
 :root {
   /* Type scale — fluid, body never below 1rem on any screen */
-  --text-sm:      clamp(0.875rem, 0.85rem + 0.1vw,  0.9375rem);
+  --text-sm:      1rem;   /* the smallest text on the site: 16px, never less (accessibility, Thomas Dec 2026) */
   --text-base:    clamp(1rem,     0.95rem + 0.2vw,  1.125rem);
   --text-md:      clamp(1.0625rem,1rem + 0.4vw,     1.25rem);
   --text-lg:      clamp(1.125rem, 1rem + 0.8vw,     1.375rem);
@@ -61,10 +76,27 @@
   --text-3xl:     clamp(1.875rem, 1.2rem + 3vw,     2.75rem);
   --text-4xl:     clamp(2.25rem,  1.3rem + 4.5vw,   3.75rem);
   --text-display: clamp(3rem,     1.5rem + 7vw,     6rem);
+  --text-hero:    clamp(3.25rem,  1.4rem + 5.5vw,   7rem);     /* home hero h1: the big Gotham Nights title of the old site */
+  --text-section: clamp(2.25rem,  1.8rem + 1.6vw,   3rem);     /* section titles (h2) */
+  --text-initial: clamp(3rem,     2.6rem + 1.4vw,   3.75rem);  /* big first letter of a section title */
   --font-weight-regular: 400; --font-weight-medium: 500;
   --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900;
   --leading-tight: 1.15; --leading-snug: 1.35; --leading-normal: 1.6; --leading-loose: 1.8;
   --tracking-tight: -0.03em; --tracking-normal: 0em; --tracking-wide: 0.05em; --tracking-widest: 0.15em;
+  /* Sizes of the old site (cmdurand-2.0): its Tailwind steps, per breakpoint (overrides below) */
+  --old-lg: 1.125rem;   --old-lg-leading: 1.75rem;
+  --old-xl: 1.25rem;    --old-xl-leading: 1.75rem;
+  --old-3xl: 1.875rem;  --old-3xl-leading: 2.25rem;
+  --old-4xl: 2.25rem;   --old-4xl-leading: 2.5rem;
+  --old-section: 3rem;
+  --old-initial: 3.75rem;
+  --old-hero: 3.25rem;
+  --old-hero-lead: 1.25rem;
+
+  /* Large display type only (hero h1): lines a little tighter than --leading-tight, a hair of
+     negative tracking. Never on small text. */
+  --leading-display: 1.05; --tracking-display: -0.01em;
+  --leading-none: 1;
 
   /* Easing and durations */
   --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
@@ -72,12 +104,23 @@
   --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
   --duration-fast: 150ms; --duration-normal: 300ms; --duration-slow: 500ms;
 
+  /* Slanted orange/dark bands at the edges of some home sections: a parallelogram.
+     Read by the clip-band utility in base.css. */
+  --clip-band: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+
   /* Layout — read by accessibility.css (scroll-padding-top) and by ScrollContext (the offset
-     of section links). Menu links and #hash links land the section this far below the top of
-     the window, which is what react-scroll's offset did before: -60px on phones, -40px on
-     large screens. The floating pill (top-5 + h-16 = 5.25rem) is lower than 40px, but every
-     section opens with at least 5rem of its own top padding, so titles are never covered. */
-  --navbar-height: 3.75rem;
+     of section links). It is the REAL height the fixed navbar covers, so a focused element
+     scrolled into view never ends up under it (WCAG 2.4.11):
+     - phones: the glass bar, py-4 (2rem) + the h-14 logo (3.5rem) = 5.5rem
+     - from md: plus the dark top bar, h-12 (3rem) = 8.5rem
+     Menu links and #hash links land their section this far below the top of the window. */
+  --navbar-height: 5.5rem;
+
+  /* Accessibility sizes — read by accessibility.css */
+  --focus-ring-width:  2px;    /* keyboard focus outline */
+  --focus-ring-offset: 3px;    /* gap between the element and its outline */
+  --field-focus-extra: 1px;    /* a focused field's bottom edge thickens by this much */
+  --touch-target-min:  44px;   /* smallest tap target on touch screens (WCAG 2.5.5) */
 
   /* Z-index — named classes live in base.css (.z-nav, .z-loader...). The loader MUST be the highest. */
   --z-drawer-backdrop: 40; --z-drawer: 50; --z-dropdown: 60;
@@ -85,7 +128,17 @@
   --z-nav: 100; --z-loader: 110;
 }
 
-/* Large screens: the floating pill navbar replaces the phone logo + round button */
+/* Breakpoint sizes: navbar height (top bar from md) and the old site type steps */
+@media (min-width: 768px) {
+  :root { --navbar-height: 8.5rem; --old-hero: 4.5rem; --old-hero-lead: 1.375rem; }
+}
+
 @media (min-width: 1024px) {
-  :root { --navbar-height: 2.5rem; }
+  :root {
+    --old-3xl: 2.25rem; --old-3xl-leading: 2.5rem;
+    --old-4xl: 3rem;    --old-4xl-leading: 1;
+    --old-section: 3.75rem;
+    --old-initial: 4.5rem;
+    --old-hero: 5.5rem; --old-hero-lead: 1.5rem;
+  }
 }

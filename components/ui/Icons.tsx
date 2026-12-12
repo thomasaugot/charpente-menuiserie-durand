@@ -16,7 +16,19 @@ import {
 import { IoMdStar } from "react-icons/io"
 import { MdEmail } from "react-icons/md"
 import { RiDoubleQuotesL } from "react-icons/ri"
-import { FaArrowLeft, FaPhoneAlt, FaInstagram } from "react-icons/fa"
+import {
+  FaArrowLeft,
+  FaAward,
+  FaClock,
+  FaHammer,
+  FaHome,
+  FaImages,
+  FaInstagram,
+  FaLeaf,
+  FaPhoneAlt,
+  FaShieldAlt,
+  FaUsers,
+} from "react-icons/fa"
 import { FaFacebook, FaLocationDot } from "react-icons/fa6"
 import type { IconBaseProps } from "react-icons"
 
@@ -39,3 +51,11 @@ export const IconStar = (props: IconProps) => <IoMdStar aria-hidden="true" {...p
 export const IconQuote = (props: IconProps) => <RiDoubleQuotesL aria-hidden="true" {...props} />
 export const IconMail = (props: IconProps) => <MdEmail aria-hidden="true" {...props} />
 export const IconLocation = (props: IconProps) => <FaLocationDot aria-hidden="true" {...props} />
+export const IconHammer = (props: IconProps) => <FaHammer aria-hidden="true" {...props} />
+export const IconLeaf = (props: IconProps) => <FaLeaf aria-hidden="true" {...props} />
+export const IconShield = (props: IconProps) => <FaShieldAlt aria-hidden="true" {...props} />
+export const IconClock = (props: IconProps) => <FaClock aria-hidden="true" {...props} />
+export const IconAward = (props: IconProps) => <FaAward aria-hidden="true" {...props} />
+export const IconHome = (props: IconProps) => <FaHome aria-hidden="true" {...props} />
+export const IconUsers = (props: IconProps) => <FaUsers aria-hidden="true" {...props} />
+export const IconImages = (props: IconProps) => <FaImages aria-hidden="true" {...props} />

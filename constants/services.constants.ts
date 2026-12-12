@@ -4,51 +4,51 @@ import type { Service } from "@/types/service"
 // Used by the service pages, the sitemap and the "related services" section.
 export const services: Record<string, Service> = {
   "charpente-traditionelle": {
-    title: "Charpente Traditionnelle",
+    title: "Charpente traditionnelle",
     description:
-      "Chez nous, la Charpente Traditionnelle incarne l'essence même du savoir-faire artisanal. Chaque pièce de bois est choisie avec soin, travaillée avec précision, pour créer des structures robustes et intemporelles. Notre équipe de charpentiers expérimentés met tout son cœur et son expertise dans chaque projet, qu'il s'agisse de la restauration d'une vieille maison de campagne ou de la construction d'une nouvelle demeure. Nous comprenons l'importance de préserver les techniques traditionnelles tout en intégrant les innovations modernes pour garantir des résultats à la fois authentiques et durables.",
+      "Charpentes traditionnelles en bois massif, taillées à l'atelier puis levées et posées par notre équipe. Pour une maison neuve comme pour la rénovation d'une charpente ancienne.",
     images: [
-      "/assets/images/charpente-traditionelle/img1.webp",
-      "/assets/images/charpente-traditionelle/img2.webp",
-      "/assets/images/charpente-traditionelle/img3.webp",
-      "/assets/images/charpente-traditionelle/img4.webp",
-      "/assets/images/charpente-traditionelle/img5.webp",
-      "/assets/images/charpente-traditionelle/img6.webp",
-      "/assets/images/charpente-traditionelle/img7.webp",
-      "/assets/images/charpente-traditionelle/img8.webp",
-      "/assets/images/charpente-traditionelle/img9.webp",
-      "/assets/images/charpente-traditionelle/img10.webp",
-      "/assets/images/charpente-traditionelle/img11.webp",
-      "/assets/images/charpente-traditionelle/img13.webp",
-      "/assets/images/charpente-traditionelle/img14.webp",
-      "/assets/images/charpente-traditionelle/img15.webp",
-      "/assets/images/charpente-traditionelle/img16.webp",
-      "/assets/images/charpente-traditionelle/img17.webp",
-      "/assets/images/charpente-traditionelle/img18.webp",
-      "/assets/images/charpente-traditionelle/img19.webp",
-      "/assets/images/charpente-traditionelle/img20.webp",
-      "/assets/images/charpente-traditionelle/img21.webp",
-      "/assets/images/charpente-traditionelle/img22.webp",
-      "/assets/images/charpente-traditionelle/img23.webp",
-      "/assets/images/charpente-traditionelle/img24.webp",
-      "/assets/images/charpente-traditionelle/img25.webp",
-      "/assets/images/charpente-traditionelle/img26.webp",
-      "/assets/images/charpente-traditionelle/img27.webp",
-      "/assets/images/charpente-traditionelle/img28.webp",
-      "/assets/images/charpente-traditionelle/img29.webp",
-      "/assets/images/charpente-traditionelle/img30.webp",
-      "/assets/images/charpente-traditionelle/img31.webp",
-      "/assets/images/charpente-traditionelle/img32.webp",
-      "/assets/images/charpente-traditionelle/img33.webp",
-      "/assets/images/charpente-traditionelle/img34.webp",
-      "/assets/images/charpente-traditionelle/img35.webp",
-      "/assets/images/charpente-traditionelle/img36.webp",
-      "/assets/images/charpente-traditionelle/img37.webp",
-      "/assets/images/charpente-traditionelle/img38.webp",
-      "/assets/images/charpente-traditionelle/img39.webp",
-      "/assets/images/charpente-traditionelle/img40.webp",
-      "/assets/images/charpente-traditionelle/img41.webp",
-      "/assets/images/charpente-traditionelle/img42.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-01.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-02.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-03.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-04.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-05.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-06.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-07.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-08.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-09.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-10.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-11.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-12.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-13.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-14.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-15.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-16.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-17.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-18.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-19.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-20.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-21.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-22.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-23.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-24.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-25.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-26.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-27.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-28.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-29.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-30.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-31.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-32.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-33.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-34.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-35.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-36.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-37.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-38.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-39.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-40.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-41.webp",
     ],
     faq: [
       {
@@ -70,15 +70,15 @@ export const services: Record<string, Service> = {
     ],
   },
   "charpente-industrielle": {
-    title: "Charpente Industrielle",
+    title: "Charpente industrielle",
     description:
-      "Chez nous, la charpente industrielle va bien au-delà de simples structures en bois. C'est notre art, notre passion et notre expertise. Nous nous engageons à fournir à nos clients des solutions innovantes et durables pour leurs projets de construction. Que vous construisiez un entrepôt, un complexe industriel ou tout autre bâtiment nécessitant une charpente solide, nous sommes là pour vous accompagner à chaque étape. Notre équipe hautement qualifiée travaille avec précision et efficacité pour concevoir et installer des charpentes qui répondent aux normes les plus strictes en matière de qualité et de sécurité.",
+      "Charpentes industrielles (fermettes) pour maisons, hangars, entrepôts et bâtiments professionnels. Nous les posons et les adaptons à votre projet, combles aménageables compris.",
     images: [
-      "/assets/images/charpente-industrielle/img1.webp",
-      "/assets/images/charpente-industrielle/img2.webp",
-      "/assets/images/charpente-industrielle/img4.webp",
-      "/assets/images/charpente-industrielle/img5.webp",
-      "/assets/images/charpente-industrielle/img6.webp",
+      "/assets/images/charpente-industrielle/charpente-industrielle-01.webp",
+      "/assets/images/charpente-industrielle/charpente-industrielle-02.webp",
+      "/assets/images/charpente-industrielle/charpente-industrielle-03.webp",
+      "/assets/images/charpente-industrielle/charpente-industrielle-04.webp",
+      "/assets/images/charpente-industrielle/charpente-industrielle-05.webp",
     ],
     faq: [
       {
@@ -95,23 +95,23 @@ export const services: Record<string, Service> = {
       },
       {
         q: "Quel est le délai de pose d'une charpente industrielle ?",
-        a: "Grâce à la préfabrication en usine, la pose sur chantier est très rapide — souvent quelques jours pour une maison individuelle. Le délai global dépend des plans, de la fabrication et de la disponibilité de nos équipes. Contactez-nous pour un planning précis.",
+        a: "Grâce à la préfabrication en usine, la pose sur chantier est très rapide, souvent quelques jours pour une maison individuelle. Le délai global dépend des plans, de la fabrication et de la disponibilité de nos équipes. Contactez-nous pour un planning précis.",
       },
     ],
   },
   "extension-ou-maison-ossature": {
-    title: "Extension / Maison Ossature",
+    title: "Extension et maison ossature bois",
     description:
-      "Votre rêve de maison prend forme avec notre expertise en extension et construction à ossature. Nous comprenons que votre maison est bien plus qu'un simple bâtiment : c'est votre refuge, votre havre de paix. L'ossature bois offre une flexibilité de conception incomparable, permettant des espaces lumineux, aérés et personnalisés selon vos besoins et vos goûts. Notre équipe qualifiée travaille en étroite collaboration avec vous à chaque étape du processus, de la conception à la réalisation, pour s'assurer que votre nouvelle extension ou maison correspond parfaitement à votre vision.",
+      "Agrandissements et maisons à ossature bois, de la structure à la charpente et au bardage. Une construction sèche et rapide, adaptée à votre terrain et à vos plans.",
     images: [
-      "/assets/images/extension-maison-ossature/img1.webp",
-      "/assets/images/extension-maison-ossature/img2.webp",
-      "/assets/images/extension-maison-ossature/img3.webp",
-      "/assets/images/extension-maison-ossature/img4.webp",
-      "/assets/images/extension-maison-ossature/img5.webp",
-      "/assets/images/extension-maison-ossature/img6.webp",
-      "/assets/images/extension-maison-ossature/img7.webp",
-      "/assets/images/extension-maison-ossature/img8.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-01.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-02.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-03.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-04.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-05.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-06.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-07.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-08.webp",
     ],
     faq: [
       {
@@ -135,16 +135,16 @@ export const services: Record<string, Service> = {
   "preau": {
     title: "Préau",
     description:
-      "Un préau bien conçu offre non seulement une protection contre les intempéries, mais crée également un espace polyvalent et accueillant pour se détendre, se divertir ou simplement profiter de la nature. Notre équipe d'experts travaille avec vous pour concevoir et construire un préau sur mesure qui répond à vos besoins spécifiques et s'intègre harmonieusement à votre environnement. Que vous recherchiez un design contemporain, rustique ou traditionnel, nous mettons à votre disposition notre savoir-faire et notre créativité pour réaliser votre vision.",
+      "Préaux en bois sur mesure, ouverts ou adossés à la maison, pour abriter une terrasse, un coin repas ou du matériel.",
     images: [
-      "/assets/images/préau/img1.webp",
-      "/assets/images/préau/img2.webp",
-      "/assets/images/préau/img3.webp",
+      "/assets/images/preau/preau-01.webp",
+      "/assets/images/preau/preau-02.webp",
+      "/assets/images/preau/preau-03.webp",
     ],
     faq: [
       {
         q: "Faut-il une autorisation pour construire un préau ?",
-        a: "Oui. Un préau de moins de 20 m² nécessite généralement une déclaration préalable de travaux. Au-delà de 20 m² (ou 40 m² en zone PLU), un permis de construire est requis. Les règles varient selon la commune — renseignez-vous auprès de votre mairie ou contactez-nous.",
+        a: "Oui. Un préau de moins de 20 m² nécessite généralement une déclaration préalable de travaux. Au-delà de 20 m² (ou 40 m² en zone PLU), un permis de construire est requis. Les règles varient selon la commune : renseignez-vous auprès de votre mairie ou contactez-nous.",
       },
       {
         q: "Quelle essence de bois choisir pour un préau extérieur ?",
@@ -159,18 +159,18 @@ export const services: Record<string, Service> = {
   "carport": {
     title: "Carport",
     description:
-      "Offrez une protection élégante à votre véhicule avec notre service de construction de carports. Chez Charpente Menuiserie Durand, nous comprenons l'importance de préserver votre voiture des éléments extérieurs tout en ajoutant une touche esthétique à votre propriété. Un carport bien conçu offre non seulement une protection contre les intempéries, mais constitue également un ajout fonctionnel et attrayant à votre espace extérieur. Que vous recherchiez un design moderne, classique ou sur mesure, notre équipe d'experts est là pour vous aider à créer un carport qui répond à vos besoins et s'harmonise avec le style de votre maison.",
+      "Carports en bois pour une ou plusieurs voitures, isolés ou adossés, avec ou sans bardage, dessinés pour s'accorder à votre maison.",
     images: [
-      "/assets/images/carport/img1.webp",
-      "/assets/images/carport/img3.webp",
-      "/assets/images/carport/img4.webp",
-      "/assets/images/carport/img5.webp",
-      "/assets/images/carport/img6.webp",
-      "/assets/images/carport/img7.webp",
-      "/assets/images/carport/img8.webp",
-      "/assets/images/carport/img9.webp",
-      "/assets/images/carport/img10.webp",
-      "/assets/images/carport/img11.webp",
+      "/assets/images/carport/carport-01.webp",
+      "/assets/images/carport/carport-02.webp",
+      "/assets/images/carport/carport-03.webp",
+      "/assets/images/carport/carport-04.webp",
+      "/assets/images/carport/carport-05.webp",
+      "/assets/images/carport/carport-06.webp",
+      "/assets/images/carport/carport-07.webp",
+      "/assets/images/carport/carport-08.webp",
+      "/assets/images/carport/carport-09.webp",
+      "/assets/images/carport/carport-10.webp",
     ],
     faq: [
       {
@@ -194,14 +194,14 @@ export const services: Record<string, Service> = {
   "terrasse": {
     title: "Terrasse",
     description:
-      "Transformez votre espace extérieur en un havre de paix avec nos services de construction de terrasses. Chez Charpente Menuiserie Durand, nous comprenons l'importance d'avoir un espace extérieur fonctionnel et accréditant. Que vous rêviez d'une terrasse en bois chaleureuse et rustique ou d'une terrasse en composite moderne et facile d'entretien, notre équipe d'experts est là pour vous aider à concrétiser votre vision. Nos terrasses sont construites avec des matériaux de haute qualité et des techniques de construction robustes pour assurer leur durabilité et leur longévité.",
+      "Terrasses en bois ou en composite, posées sur lambourdes, plots ou fondations selon le terrain.",
     images: [
-      "/assets/images/terrasse/img1.webp",
-      "/assets/images/terrasse/img2.webp",
-      "/assets/images/terrasse/img3.webp",
-      "/assets/images/terrasse/img4.webp",
-      "/assets/images/terrasse/img5.webp",
-      "/assets/images/terrasse/img6.webp",
+      "/assets/images/terrasse/terrasse-01.webp",
+      "/assets/images/terrasse/terrasse-02.webp",
+      "/assets/images/terrasse/terrasse-03.webp",
+      "/assets/images/terrasse/terrasse-04.webp",
+      "/assets/images/terrasse/terrasse-05.webp",
+      "/assets/images/terrasse/terrasse-06.webp",
     ],
     faq: [
       {
@@ -219,14 +219,14 @@ export const services: Record<string, Service> = {
     ],
   },
   "amenagement-des-combles": {
-    title: "Aménagement des Combles",
+    title: "Aménagement des combles",
     description:
-      "Que vous cherchiez à créer une chambre supplémentaire, un bureau à domicile, une salle de jeux pour les enfants ou tout autre espace fonctionnel, notre équipe expérimentée est là pour vous aider à réaliser votre projet. Nous comprenons l'importance de tirer le meilleur parti de chaque mètre carré de votre maison. Avec notre expertise en charpente et en menuiserie, nous pouvons transformer vos combles en un espace utilisable et confortable, tout en préservant l'intégrité structurelle de votre maison. Nous utilisons des matériaux de haute qualité et des techniques de construction innovantes pour assurer la solidité et la sécurité de chaque projet.",
+      "Transformation de combles en chambre, bureau ou espace de rangement : renfort de charpente, solivage, plancher et menuiseries.",
     images: [
-      "/assets/images/aménagement-combles/img1.webp",
-      "/assets/images/aménagement-combles/img2.webp",
-      "/assets/images/aménagement-combles/img3.webp",
-      "/assets/images/aménagement-combles/img4.webp",
+      "/assets/images/amenagement-combles/amenagement-combles-01.webp",
+      "/assets/images/amenagement-combles/amenagement-combles-02.webp",
+      "/assets/images/amenagement-combles/amenagement-combles-03.webp",
+      "/assets/images/amenagement-combles/amenagement-combles-04.webp",
     ],
     faq: [
       {
@@ -248,14 +248,14 @@ export const services: Record<string, Service> = {
     ],
   },
   "menuiserie-exterieure": {
-    title: "Menuiserie Extérieure",
+    title: "Menuiserie extérieure",
     description:
-      "Chez Charpente Menuiserie Durand, notre engagement envers la qualité et l'excellence se reflète dans chaque détail de notre travail. Avec notre service de menuiserie extérieure, nous mettons notre expertise au service de la beauté et de la fonctionnalité de votre espace extérieur. Que vous souhaitiez installer une nouvelle porte d'entrée élégante, des fenêtres sur mesure, des volets en bois traditionnels ou une terrasse en bois, notre équipe qualifiée est là pour réaliser votre vision avec précision et professionnalisme.",
+      "Portes, fenêtres, volets, pergolas et abris de jardin : fabrication et pose de menuiseries extérieures en bois.",
     images: [
-      "/assets/images/menuiserie-extérieure/img1.webp",
-      "/assets/images/menuiserie-extérieure/img2.webp",
-      "/assets/images/menuiserie-extérieure/img3.webp",
-      "/assets/images/menuiserie-extérieure/img4.webp",
+      "/assets/images/menuiserie-exterieure/menuiserie-exterieure-01.webp",
+      "/assets/images/menuiserie-exterieure/menuiserie-exterieure-02.webp",
+      "/assets/images/menuiserie-exterieure/menuiserie-exterieure-03.webp",
+      "/assets/images/menuiserie-exterieure/menuiserie-exterieure-04.webp",
     ],
     faq: [
       {
@@ -275,18 +275,18 @@ export const services: Record<string, Service> = {
   "bardage": {
     title: "Bardage",
     description:
-      "Chez Charpente Menuiserie Durand, nous comprenons l'importance d'un bardage de qualité pour protéger et embellir votre maison. Avec notre service de bardage, nous vous offrons une gamme complète de revêtements extérieurs pour répondre à vos besoins spécifiques. Que vous recherchiez un aspect traditionnel avec du bois naturel, une esthétique moderne avec des matériaux composites, ou une solution pratique avec des revêtements en PVC, notre équipe expérimentée est là pour vous conseiller et réaliser votre projet avec expertise.",
+      "Bardage bois, composite ou PVC pour habiller une maison ossature bois, une extension ou un mur en parpaing.",
     images: [
-      "/assets/images/bardage/img1.webp",
-      "/assets/images/bardage/img2.webp",
-      "/assets/images/bardage/img3.webp",
-      "/assets/images/bardage/img4.webp",
-      "/assets/images/bardage/img5.webp",
-      "/assets/images/bardage/img6.webp",
-      "/assets/images/bardage/img7.webp",
-      "/assets/images/bardage/img8.webp",
-      "/assets/images/bardage/img9.webp",
-      "/assets/images/bardage/img10.webp",
+      "/assets/images/bardage/bardage-01.webp",
+      "/assets/images/bardage/bardage-02.webp",
+      "/assets/images/bardage/bardage-03.webp",
+      "/assets/images/bardage/bardage-04.webp",
+      "/assets/images/bardage/bardage-05.webp",
+      "/assets/images/bardage/bardage-06.webp",
+      "/assets/images/bardage/bardage-07.webp",
+      "/assets/images/bardage/bardage-08.webp",
+      "/assets/images/bardage/bardage-09.webp",
+      "/assets/images/bardage/bardage-10.webp",
     ],
     faq: [
       {
@@ -295,7 +295,7 @@ export const services: Record<string, Service> = {
       },
       {
         q: "Faut-il entretenir un bardage en bois ?",
-        a: "Un bardage en bois naturel grisonne harmonieusement avec le temps si non traité — c'est une évolution naturelle très appréciée. Pour conserver la teinte d'origine, une application de lasure ou d'huile tous les 3 à 5 ans est recommandée. Certaines essences comme le red cedar ou le mélèze nécessitent très peu d'entretien.",
+        a: "Un bardage en bois naturel grisonne harmonieusement avec le temps si non traité : c'est une évolution naturelle très appréciée. Pour conserver la teinte d'origine, une application de lasure ou d'huile tous les 3 à 5 ans est recommandée. Certaines essences comme le red cedar ou le mélèze nécessitent très peu d'entretien.",
       },
       {
         q: "Le bardage améliore-t-il l'isolation thermique de ma maison ?",
@@ -304,13 +304,13 @@ export const services: Record<string, Service> = {
     ],
   },
   "solivage-porteur": {
-    title: "Solivage Porteur (Plancher)",
+    title: "Solivage porteur (plancher)",
     description:
-      "Que vous envisagiez de construire une nouvelle maison ou de rénover un espace existant, nos experts en solivage porteur sont là pour vous accompagner à chaque étape du processus. Nous commençons par une évaluation approfondie de vos besoins et de la structure de votre bâtiment, afin de concevoir un plan de solivage qui garantit une distribution uniforme de la charge et une solidité optimale. Grâce à notre expérience, nous sommes en mesure de vous proposer une variété de solutions allant des méthodes traditionnelles aux techniques modernes.",
+      "Planchers porteurs en solives bois, en neuf ou en rénovation, dimensionnés selon la portée et les charges de votre bâtiment.",
     images: [
-      "/assets/images/solivage-porteur/img1.webp",
-      "/assets/images/solivage-porteur/img2.webp",
-      "/assets/images/solivage-porteur/img3.webp",
+      "/assets/images/solivage-porteur/solivage-porteur-01.webp",
+      "/assets/images/solivage-porteur/solivage-porteur-02.webp",
+      "/assets/images/solivage-porteur/solivage-porteur-03.webp",
     ],
     faq: [
       {
@@ -328,13 +328,13 @@ export const services: Record<string, Service> = {
     ],
   },
   "menuiserie-generale": {
-    title: "Menuiserie Générale",
+    title: "Menuiserie générale",
     description:
-      "Que ce soit pour la fabrication sur mesure de meubles, la pose de fenêtres et portes, ou la création d'éléments de décoration intérieure, notre équipe expérimentée met tout son savoir-faire au service de vos projets. Nous comprenons que chaque détail compte, c'est pourquoi nous accordons une attention particulière à la sélection des matériaux et à la précision de la fabrication. Faites confiance à Charpente Menuiserie Durand pour tous vos besoins en menuiserie générale, et laissez-nous transformer votre vision en réalité, avec passion et expertise.",
+      "Meubles et agencements sur mesure, escaliers, parquets et habillages intérieurs, fabriqués et posés par notre équipe.",
     images: [
-      "/assets/images/menuiserie-générale/img1.webp",
-      "/assets/images/menuiserie-générale/img3.webp",
-      "/assets/images/menuiserie-générale/img4.webp",
+      "/assets/images/menuiserie-generale/menuiserie-generale-01.webp",
+      "/assets/images/menuiserie-generale/menuiserie-generale-02.webp",
+      "/assets/images/menuiserie-generale/menuiserie-generale-03.webp",
     ],
     faq: [
       {

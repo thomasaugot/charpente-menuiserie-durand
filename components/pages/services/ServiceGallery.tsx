@@ -1,106 +1,110 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import Image from "next/image"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Button } from "@/components/ui/Button"
-import { IconChevronDown, IconChevronUp } from "@/components/ui/Icons"
+import { IconChevronLeft, IconChevronRight } from "@/components/ui/Icons"
+import { SERVICE_PAGE_COPY } from "@/constants/service-page.constants"
 import { IMAGE_BLUR_DATA_URL } from "@/constants/image-placeholder.constants"
-import { useGalleryInitialCount } from "@/hooks/useGalleryInitialCount"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initScrollReveal } from "@/utils/animations/scroll-reveal"
+
+// The photo viewer only opens on demand: its own chunk (14-PERFORMANCE)
+const ImageLightbox = dynamic(() => import("@/components/ui/ImageLightbox").then((m) => m.ImageLightbox))
 
 interface ServiceGalleryProps {
-  images: string[]
+  // Photos of the strip: the service's and its jobs', minus the hero ones (utils/service-photos.ts)
+  photos: string[]
   title: string
-  // Opens the lightbox on the photo at this index
-  openZoom: (index: number) => void
 }
 
-// "Nos réalisations en photos": grid of the service photos. Shows a few (3 on phones, 6 on
-// tablets, 8 on desktop) then "Voir plus" reveals them all.
-export function ServiceGallery({ images, title, openZoom }: ServiceGalleryProps) {
-  const { preference } = useMotionPreference()
-  const initialCount = useGalleryInitialCount()
-  const [isExpanded, setIsExpanded] = useState(false)
+// Share of the visible strip one arrow click scrolls by
+const SCROLL_STEP = 0.8
 
-  const rootRef = useGSAPAnimations<HTMLElement>(
-    () => ({
-      critical: [(root) => initScrollReveal(root, preference === "reduced", { y: 10, duration: 0.3, stagger: 0.04 })],
-    }),
-    [preference, initialCount],
-  )
+// "Toutes les photos": the same carousel as the home page. The service's and its jobs' photos
+// the hero does not show, in one horizontal strip, edge to edge, square corners. Swipe or trackpad on its
+// own; two square arrow buttons (from md) scroll it by 80% of its width. Native scroll with
+// snap, nothing to animate. Any photo opens the page lightbox at that photo.
+export function ServiceGallery({ photos, title }: ServiceGalleryProps) {
+  // The scrolling strip, read by the arrows only (not an animation target)
+  const stripRef = useRef<HTMLUListElement>(null)
+  // Index of the photo open in the lightbox, null while it is closed
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null)
 
-  const canExpand = images.length > initialCount
-  const visibleCount = isExpanded ? images.length : initialCount
+  const scrollBy = (direction: 1 | -1) => {
+    const strip = stripRef.current
+    if (!strip) return
+    strip.scrollBy({ left: direction * strip.clientWidth * SCROLL_STEP, behavior: "smooth" })
+  }
+
+  // A service with no photo outside the hero and no job photos: no strip
+  if (photos.length === 0) return null
 
   return (
-    <section
-      ref={rootRef}
-      aria-labelledby="service-gallery-title"
-      className="mx-auto w-full max-w-350 px-6 pb-24 md:px-12 lg:px-20"
-    >
-      <div className="border-text/10 mb-10 border-t pt-14">
-        <h2
-          id="service-gallery-title"
-          aria-label="Nos réalisations en photos"
-          className="text-section-title text-text"
-        >
-          <span aria-hidden="true" className="text-initial text-primary">N</span>
-          <span aria-hidden="true">os réalisations en photos</span>
-        </h2>
-      </div>
-
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-        {images.slice(0, visibleCount).map((src, index) => (
-          // Only the photos shown from the start scroll-reveal; the ones added by "Voir plus"
-          // are already on screen when they appear, so they show at once
-          <li
-            key={src}
-            data-anim={index < initialCount ? "scroll-reveal" : undefined}
-            className={index < initialCount ? "invisible" : undefined}
-          >
+    <section aria-labelledby="service-gallery-title" className="w-full pb-20">
+      <div className="mb-8 px-6 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-end justify-between gap-6">
+          <h2 id="service-gallery-title" className="text-title text-text font-sans [word-spacing:-0.12em]">
+            {SERVICE_PAGE_COPY.galleryTitle}
+          </h2>
+          <div className="hidden gap-2 md:flex">
             <Button
               variant="bare"
               size="none"
-              onClick={() => openZoom(index)}
-              aria-label={`Agrandir la photo ${index + 1} : ${title}`}
-              className="group relative aspect-square w-full overflow-hidden rounded-xl shadow-md"
+              onClick={() => scrollBy(-1)}
+              aria-label={SERVICE_PAGE_COPY.previousLabel}
+              className="bg-text text-paper hover:bg-primary size-12 transition-colors"
+            >
+              <IconChevronLeft className="size-5 shrink-0" />
+            </Button>
+            <Button
+              variant="bare"
+              size="none"
+              onClick={() => scrollBy(1)}
+              aria-label={SERVICE_PAGE_COPY.nextLabel}
+              className="bg-text text-paper hover:bg-primary size-12 transition-colors"
+            >
+              <IconChevronRight className="size-5 shrink-0" />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <ul
+        ref={stripRef}
+        aria-label={SERVICE_PAGE_COPY.galleryTitle}
+        className="scrollbar-hide flex snap-x snap-mandatory gap-1 overflow-x-auto"
+      >
+        {photos.map((src, index) => (
+          <li key={src} className="relative aspect-[4/3] w-[80vw] shrink-0 snap-start md:w-[24rem] lg:w-[28rem]">
+            <Button
+              variant="bare"
+              size="none"
+              onClick={() => setZoomedIndex(index)}
+              aria-label={`${SERVICE_PAGE_COPY.zoomLabel} ${index + 1} : ${title}`}
+              className="group absolute inset-0 overflow-hidden"
             >
               <Image
                 src={src}
-                alt={`${title} ${index + 1}`}
+                alt=""
                 fill
-                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                sizes="(min-width: 64rem) 28rem, (min-width: 48rem) 24rem, 80vw"
+                quality={70}
                 placeholder="blur"
                 blurDataURL={IMAGE_BLUR_DATA_URL}
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Button>
           </li>
         ))}
       </ul>
 
-      {canExpand && (
-        <div className="flex justify-center pt-6">
-          {isExpanded ? (
-            <Button
-              variant="text"
-              size="none"
-              onClick={() => setIsExpanded(false)}
-              icon={<IconChevronUp size={24} />}
-            >
-              <span>Voir moins</span>
-            </Button>
-          ) : (
-            <Button variant="text" size="none" onClick={() => setIsExpanded(true)}>
-              <span>Voir plus</span>
-              <IconChevronDown size={24} className="animate-bounce" />
-            </Button>
-          )}
-        </div>
-      )}
+      <ImageLightbox
+        images={photos}
+        activeIndex={zoomedIndex}
+        altPrefix={title}
+        onChange={setZoomedIndex}
+        onClose={() => setZoomedIndex(null)}
+      />
     </section>
   )
 }

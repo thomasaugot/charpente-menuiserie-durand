@@ -20,8 +20,14 @@ html[data-scroll-locked] {
   overflow: hidden;
 }
 
+/* Set by ScrollContext.freezeScroll() while the page changes (06-TRANSITIONS) */
+html[data-scroll-frozen] {
+  overflow: hidden;
+}
+
+/* Dosis everywhere, like the old site (cmdurand-2.0); Gotham Nights only on the hero title */
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -31,6 +37,7 @@ body {
 ::selection { background: var(--color-primary); color: var(--color-on-primary); }
 button, [role="button"], [type="button"], [type="submit"], [type="reset"] { cursor: pointer; }
 input, textarea, select { font-size: 1rem; } /* iOS zoom prevention */
+address { font-style: normal; } /* the browser sets <address> in italics: the site never wants it */
 
 /* Form defaults of the site: grey field background, dark labels */
 @layer base {
@@ -63,31 +70,43 @@ input, textarea, select { font-size: 1rem; } /* iOS zoom prevention */
    (text-paper, text-primary) always wins over the default colour set here. */
 @layer components {
   .text-display    { font-size: var(--text-display); font-weight: var(--font-weight-black);    line-height: var(--leading-tight);  letter-spacing: var(--tracking-tight); }
-  .text-title      { font-size: var(--text-4xl);     font-weight: var(--font-weight-bold);     line-height: var(--leading-tight); }
-  .text-heading    { font-size: var(--text-2xl);     font-weight: var(--font-weight-bold);     line-height: var(--leading-snug); }
   .text-subheading { font-size: var(--text-xl);      font-weight: var(--font-weight-semibold); line-height: var(--leading-snug); }
-  .text-lead       { font-size: var(--text-lg);      font-weight: var(--font-weight-regular);  line-height: var(--leading-normal); }
-  .text-body       { font-size: var(--text-base);    font-weight: var(--font-weight-regular);  line-height: var(--leading-normal); color: var(--color-text); }
-  .text-body-sm    { font-size: var(--text-sm);      font-weight: var(--font-weight-regular);  line-height: var(--leading-normal); color: var(--color-text-muted); }
-  .text-button     { font-size: var(--text-base);    font-weight: var(--font-weight-semibold); line-height: var(--leading-snug);   letter-spacing: var(--tracking-wide); }
-  /* Page-specific sizes of this site (kept from the original design) */
-  .text-hero-title    { font-size: 3.75rem; font-weight: var(--font-weight-regular); line-height: var(--leading-tight); }
-  .text-hero-subtitle { font-size: 1.5rem;  font-weight: 300; letter-spacing: var(--tracking-wide); line-height: var(--leading-snug); }
-  .text-section-title { font-size: 2.25rem; font-weight: var(--font-weight-medium); letter-spacing: 0.05em; line-height: var(--leading-snug); }
-  .text-initial       { font-size: 3rem; line-height: 1; }
-  .text-list-title    { font-size: var(--text-md); font-weight: var(--font-weight-bold); letter-spacing: 0.05em; text-transform: uppercase; line-height: var(--leading-snug); }
+  .text-body       { font-size: var(--text-base);    font-weight: var(--font-weight-medium);  line-height: var(--leading-normal); color: var(--color-text); }
+  .text-body-sm    { font-size: var(--text-sm);      font-weight: var(--font-weight-medium);  line-height: var(--leading-normal); color: var(--color-text-muted); }
   .text-label      { font-size: var(--text-sm);      font-weight: var(--font-weight-semibold); line-height: var(--leading-snug);   letter-spacing: var(--tracking-widest); text-transform: uppercase; }
-}
 
-/* Section titles and hero grow on larger screens */
-@media (min-width: 768px) {
-  .text-hero-title    { font-size: 4.5rem; }
-  .text-hero-subtitle { font-size: 1.875rem; }
-}
-@media (min-width: 1024px) {
-  .text-hero-title    { font-size: 6rem; }
-  .text-section-title { font-size: 3rem; }
-  .text-initial       { font-size: 3.75rem; }
+  /* ── Sizes of the old site (cmdurand-2.0), fixed per breakpoint like its Tailwind classes.
+        Values in theme.css (--old-*). ── */
+  /* Section titles: text-4xl, lg:text-5xl, bold */
+  .text-title      { font-size: var(--old-4xl); font-weight: var(--font-weight-bold); line-height: var(--old-4xl-leading); }
+  /* Card, form and carousel titles: text-3xl, lg:text-4xl / text-2xl, bold */
+  .text-heading    { font-size: var(--old-3xl); font-weight: var(--font-weight-bold); line-height: var(--old-3xl-leading); }
+  /* Smaller titles (call-to-action card, form card): text-2xl bold */
+  .text-heading-sm { font-size: 1.5rem; font-weight: var(--font-weight-bold); line-height: 2rem; }
+  /* Paragraphs: text-lg */
+  .text-lead       { font-size: var(--old-lg); font-weight: var(--font-weight-medium); line-height: var(--old-lg-leading); }
+  /* Section intros: text-xl */
+  .text-intro      { font-size: var(--old-xl); font-weight: var(--font-weight-medium); line-height: var(--old-xl-leading); }
+  /* Card titles: text-xl bold / text-lg bold */
+  .text-card-title    { font-size: var(--old-xl); font-weight: var(--font-weight-bold); line-height: var(--old-xl-leading); }
+  .text-card-title-sm { font-size: var(--old-lg); font-weight: var(--font-weight-bold); line-height: var(--old-lg-leading); }
+  /* Small uppercase line above a section title: text-lg bold uppercase tracking-wide (Roboto Mono in JSX) */
+  .text-eyebrow    { font-size: var(--old-lg); font-weight: var(--font-weight-bold); line-height: var(--old-lg-leading); letter-spacing: 0.025em; text-transform: uppercase; }
+  /* Figures of the stats band: text-4xl bold */
+  .text-stat       { font-size: 2.25rem; font-weight: var(--font-weight-bold); line-height: 2.5rem; }
+  /* Buttons and navbar links: text-lg semibold */
+  .text-button     { font-size: var(--old-lg); font-weight: var(--font-weight-semibold); line-height: var(--old-lg-leading); }
+  /* Home hero h1, Gotham Nights, two lines (sizes in theme.css: 3.5 / 5 / 6.5rem) */
+  .text-hero-title    { font-size: var(--old-hero); font-weight: var(--font-weight-regular); line-height: 1; }
+  /* Hero intro under the title (sizes in theme.css: 1.25 / 1.375 / 1.5rem), medium */
+  .text-hero-lead     { font-size: var(--old-hero-lead); font-weight: var(--font-weight-medium); line-height: 1.35; }
+  /* The quiet line above the hero title */
+  .text-hero-subtitle { font-size: var(--old-xl); font-weight: var(--font-weight-medium); line-height: var(--old-xl-leading); }
+  /* Initial-letter section titles: text-5xl, lg:text-6xl bold tracking-wider, first letter 6xl / 7xl */
+  .text-section-title { font-size: var(--old-section); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-wide); line-height: 1.1; }
+  .text-initial       { font-size: var(--old-initial); line-height: var(--leading-none); }
+  /* Small titles of lists (footer, hours): text-lg semibold tracking-wider */
+  .text-list-title    { font-size: var(--old-lg); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--old-lg-leading); }
 }
 
 /* ── Named utilities of the site (were plain classes in the old app/globals.css) ── */
@@ -99,32 +118,24 @@ input, textarea, select { font-size: 1rem; } /* iOS zoom prevention */
   &::-webkit-scrollbar { display: none; }
 }
 
-/* Text filled with the brand gradient: orange fading into black */
-@utility gradient-text {
-  background: linear-gradient(to right, var(--color-primary) 0%, var(--color-ink) 30%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+/* Slanted parallelogram band (shape in theme.css) */
+@utility clip-band { clip-path: var(--clip-band); }
 
-/* Keeps the normal cursor over sections where a custom pointer used to live */
-@utility custom-pointer { cursor: auto; }
+/* Top padding of a page's first block: clears the fixed navbar (top bar from md) plus 2rem */
+@utility pt-below-navbar { padding-top: calc(var(--navbar-height) + 2rem); }
 
-/* Slanted parallelogram clip used by decorative panels */
-@utility polygon { clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%); }
-
-/* Brick wall texture behind the contact and gallery sections */
+/* Brick wall texture behind the contact section */
 @utility brick-bg {
   background-color: var(--color-paper);
-  background-image: url("/assets/images/brick-wall.png");
+  background-image: url("/assets/images/textures/brick-wall.png");
 }
 
 /* Brick wall texture only (no colour): laid over a dark section with a low opacity */
-@utility brick-texture { background-image: url("/assets/images/brick-wall.png"); }
+@utility brick-texture { background-image: url("/assets/images/textures/brick-wall.png"); }
 
 /* Wood photo covering the testimonials section */
 @utility wood-bg {
-  background-image: url("/assets/images/woodbg.jpg");
+  background-image: url("/assets/images/textures/wood-planks.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;

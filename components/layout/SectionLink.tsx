@@ -1,7 +1,8 @@
 "use client"
 
-import type { AnchorHTMLAttributes, MouseEvent } from "react"
-import { useScroll } from "@/hooks/useScroll"
+import type { AnchorHTMLAttributes } from "react"
+import { TransitionLink } from "@/components/ui/TransitionLink"
+import { useSectionLink } from "@/hooks/useSectionLink"
 
 interface SectionLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> {
   // Id of the home page section to scroll to (without the "#")
@@ -10,25 +11,28 @@ interface SectionLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   onNavigate?: () => void
 }
 
-// A link to a section of the home page. The href stays a real "#anchor" (works without
-// JavaScript, can be opened in a new tab), but a plain click scrolls smoothly through
-// useScroll(), the only sanctioned way to move the page (Lenis owns the scroll on desktop).
+// A link to a section of the home page, usable from ANY page (the navbar is on every page).
+// - On the home page: the href is "#section" and a plain click scrolls smoothly to it
+//   (useSectionLink holds that behaviour).
+// - On any other page: a TransitionLink to "/#section". The page crossfades to the home page
+//   and PageShell scrolls to the section once it is in (its hash handling); onNavigate runs
+//   after the navigation, as TransitionLink always does with its consumer's onClick.
+// Both are TransitionLinks (house rule: every link goes through it); a "#section" href is
+// left to our own click handler by TransitionLink.
 export function SectionLink({ target, onNavigate, className = "", children, ...props }: SectionLinkProps) {
-  const { scrollToElement } = useScroll()
+  const { isHome, handleClick } = useSectionLink(target, onNavigate)
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    // New tab / new window clicks keep their native behaviour
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-    event.preventDefault()
-    onNavigate?.()
-    const section = document.getElementById(target)
-    // Next frame: a menu closing in onNavigate gives the page its scroll back first
-    if (section) requestAnimationFrame(() => scrollToElement(section))
+  if (!isHome) {
+    return (
+      <TransitionLink href={`/#${target}`} onClick={onNavigate} className={`keyboard-focus-ring ${className}`} {...props}>
+        {children}
+      </TransitionLink>
+    )
   }
 
   return (
-    <a href={`#${target}`} onClick={handleClick} className={`keyboard-focus-ring ${className}`} {...props}>
+    <TransitionLink href={`#${target}`} onClick={handleClick} className={`keyboard-focus-ring ${className}`} {...props}>
       {children}
-    </a>
+    </TransitionLink>
   )
 }

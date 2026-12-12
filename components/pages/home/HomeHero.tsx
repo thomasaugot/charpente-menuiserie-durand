@@ -1,101 +1,108 @@
-"use client"
-
 import Image from "next/image"
-import { IconArrowRight, IconChevronDown } from "@/components/ui/Icons"
-import { TransitionLink } from "@/components/ui/TransitionLink"
+import { ButtonLink } from "@/components/ui/ButtonLink"
+import { IconArrowRight } from "@/components/ui/Icons"
+import { PhoneLink } from "@/components/ui/PhoneLink"
+import {
+  HERO_CALL_LABEL,
+  HERO_FIRM_LINE,
+  HERO_INTRO,
+  HERO_PHOTO,
+  HERO_SERVICES_ACTION,
+  HERO_TITLE,
+  HERO_TITLE_ACCENT,
+  HERO_TITLE_LINE_1_REST,
+  HERO_TITLE_LINE_2,
+} from "@/constants/home-hero.constants"
 import { IMAGE_BLUR_DATA_URL } from "@/constants/image-placeholder.constants"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initDelayedFadeIn } from "@/utils/animations/delayed-fade-in"
-import { initSettleZoom } from "@/utils/animations/settle-zoom"
-import { initStaggeredFadeUp } from "@/utils/animations/staggered-fade-up"
 
-// First screen of the home page: full-height photo, a frosted card holding the h1 (the ONE h1
-// of the page), the two calls to action, and a "Découvrir" scroll indicator.
+// First screen of the home page: the truss photo fills the screen in daylight, with a white
+// glow centred on the text block only, so the dark text reads while the edges and the right
+// side of the photo stay clear. Render only: texts, hrefs and the photo come from
+// constants/home-hero.constants.ts.
+//
+// Layout:
+// - Phones and tablets: an oval white glow centred on the text, lighter towards the edges.
+// - From lg: an oval white glow sits behind the text on the left and fades out on the right.
+// - No straight bottom edge: the photo fades out along a slope, lower on the left.
+// - The text carries a soft white halo (text-shadow-hero-light) so it stays sharp over busy rafters.
+// - The block is left aligned, vertically centred in the space under the fixed navbar
+//   (pt-below-navbar): firm line, a title on two fixed lines (Gotham Nights, first word in
+//   orange): "Charpente, menuiserie" / "et ossature bois",
+//   the intro, then the two actions side by side.
+//
+// Entrance (run by HomeClient, after the loader): the photo settles from a slight zoom
+// (settle-zoom), the four text blocks lift in one after the other (stagger-item).
 export function HomeHero() {
-  const { preference } = useMotionPreference()
-  const reduced = preference === "reduced"
-  const rootRef = useGSAPAnimations<HTMLElement>(
-    () => ({
-      critical: [
-        (root) => initSettleZoom(root, reduced),
-        (root) => initStaggeredFadeUp(root, reduced),
-        (root) => initDelayedFadeIn(root, reduced),
-      ],
-    }),
-    [preference],
-  )
-
   return (
-    <section
-      ref={rootRef}
-      id="home"
-      aria-labelledby="home-title"
-      className="relative flex h-screen w-full items-end overflow-hidden px-8 pb-16 md:px-16 lg:px-24 lg:pb-20"
-    >
-      {/* White veil over the photo */}
-      <div aria-hidden="true" className="bg-paper/30 pointer-events-none absolute inset-0 z-0" />
-
-      {/* Background photo, settling from a slight zoom */}
-      <div data-anim="settle-zoom" aria-hidden="true" className="invisible absolute inset-0 -z-1">
+    <section id="home" aria-labelledby="home-title" className="relative flex min-h-svh w-full items-center px-6 lg:px-12">
+      {/* The photo, full screen, and running further down on the left: its bottom fades out to
+          white along a slope, so the fade ends around the hero's bottom on the right and up to
+          16rem (6rem on phones) lower on the left, behind the framed team photo of
+          "Qui sommes-nous ?". The fade is a mask (tilted 8deg from vertical from lg).
+          The white glow lives INSIDE this clipped layer so it covers the bleed too (no seam). */}
+      <div
+        data-anim="settle-zoom"
+        className="invisible absolute inset-x-0 top-0 h-[calc(100%+6rem)] overflow-hidden [mask-image:linear-gradient(to_bottom,black_calc(100%-9rem),transparent)] lg:h-[calc(100%+16rem)] lg:[mask-image:linear-gradient(172deg,black_64%,transparent_82%)]"
+      >
         <Image
-          src="/assets/images/home.webp"
-          alt=""
+          src={HERO_PHOTO.src}
+          alt={HERO_PHOTO.alt}
           fill
-          priority
-          quality={85}
-          sizes="100vw"
+          preload
+          quality={HERO_PHOTO.quality}
+          sizes={HERO_PHOTO.sizes}
           placeholder="blur"
           blurDataURL={IMAGE_BLUR_DATA_URL}
-          className="object-cover"
+          className="object-cover object-center"
+        />
+        {/* White glow centred on the text block only: the edges and the right side of the photo stay clear */}
+        <div aria-hidden="true" className="bg-radial-[ellipse_at_50%_45%] from-paper/80 via-paper/55 via-45% to-paper/25 pointer-events-none absolute inset-0 lg:hidden" />
+        <div
+          aria-hidden="true"
+          className="bg-radial-[ellipse_80%_75%_at_25%_42%] from-paper/85 via-paper/65 via-55% to-transparent pointer-events-none absolute inset-0 hidden lg:block"
         />
       </div>
+      <div className="pt-below-navbar relative z-10 mx-auto w-full max-w-7xl pb-16">
+        <div className="flex max-w-5xl flex-col items-start">
+          <p data-anim="stagger-item" className="text-hero-subtitle text-text text-shadow-hero-light invisible">
+            {HERO_FIRM_LINE}
+          </p>
 
-      {/* Frosted glass card */}
-      <div className="border-paper/15 bg-paper/10 relative z-10 flex flex-col gap-6 rounded-2xl border px-12 py-10 backdrop-blur-md md:px-16 md:py-12">
-        <p data-anim="stagger-item" className="text-label font-display text-text invisible">
-          Charpente · Menuiserie · Ossature bois
-        </p>
-
-        <h1
-          id="home-title"
-          data-anim="stagger-item"
-          className="text-hero-title gradient-text invisible text-left md:text-nowrap"
-        >
-          Charpente Menuiserie Durand
-        </h1>
-
-        <p data-anim="stagger-item" className="text-hero-subtitle text-text invisible">
-          L&apos;expertise Bois au Service de vos Projets
-        </p>
-
-        <div data-anim="stagger-item" className="invisible mt-2 flex flex-wrap items-center gap-4">
-          <TransitionLink
-            href="/#contact"
-            className="keyboard-focus-ring text-button bg-primary text-on-primary hover:bg-primary/85 inline-flex items-center gap-2 rounded-full px-7 py-3 font-mono uppercase shadow-lg transition-colors duration-300"
+          <h1
+            id="home-title"
+            data-anim="stagger-item"
+            aria-label={HERO_TITLE}
+            className="text-hero-title text-text text-shadow-hero-light invisible mt-3 font-sans [word-spacing:-0.12em]"
           >
-            Demander un devis
-          </TransitionLink>
-          <TransitionLink
-            href="/#about"
-            className="keyboard-focus-ring text-button text-paper hover:text-primary inline-flex items-center gap-2 font-mono uppercase drop-shadow transition-colors duration-300"
+            <span aria-hidden="true" className="block md:whitespace-nowrap">
+              <span className="text-primary">{HERO_TITLE_ACCENT}</span> {HERO_TITLE_LINE_1_REST}
+            </span>
+            <span aria-hidden="true" className="block md:whitespace-nowrap">
+              {HERO_TITLE_LINE_2}
+            </span>
+          </h1>
+
+          <p data-anim="stagger-item" className="text-hero-lead text-text text-shadow-hero-light invisible mt-6 max-w-[40ch]">
+            {HERO_INTRO}
+          </p>
+
+          <div
+            data-anim="stagger-item"
+            className="invisible mt-10 flex w-full flex-col items-stretch gap-4 md:w-auto md:flex-row md:items-center"
           >
-            Nos services
-            <IconArrowRight size={16} />
-          </TransitionLink>
+            <ButtonLink href={HERO_SERVICES_ACTION.href} size="lg" className="group shadow-lg">
+              {HERO_SERVICES_ACTION.label}
+              <IconArrowRight className="size-4.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </ButtonLink>
+
+            <PhoneLink
+              prefix={HERO_CALL_LABEL}
+              className="text-button border-field-border border-2 bg-paper text-text hover:bg-surface-2 justify-center gap-3 px-10 py-4 shadow-lg transition-colors"
+              iconClassName="size-4 text-primary"
+            />
+          </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <TransitionLink
-        href="/#about"
-        data-anim="delayed-fade-in"
-        aria-label="Découvrir nos services"
-        className="keyboard-focus-ring text-text-muted hover:text-primary invisible absolute right-8 bottom-8 flex flex-col items-center gap-1 transition-colors duration-300 md:right-16 lg:right-24"
-      >
-        <span className="text-label">Découvrir</span>
-        <IconChevronDown size={20} className="animate-bounce" />
-      </TransitionLink>
     </section>
   )
 }

@@ -2,13 +2,13 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
-import { gsap, ScrollTrigger } from "@/lib/gsap"
+import { ScrollTrigger } from "@/lib/gsap"
 import { useLoaderGone } from "@/hooks/useAppReady"
 import { useMotionPreference } from "@/hooks/useMotionPreference"
 import { usePageReady } from "@/hooks/usePageReady"
 import { usePageTransition } from "@/hooks/usePageTransition"
 import { useScroll } from "@/hooks/useScroll"
-import { ENTER_OFFSET_Y, enterPage, revealPage } from "@/utils/animations/page-transitions"
+import { enterPage, hidePageForEntrance } from "@/utils/animations/page-transitions"
 
 // Owns everything that happens to the page content when it appears:
 // - the <main> landmark (the ONE <main> of the site) and its entrance animation
@@ -23,51 +23,44 @@ export function PageShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const loaderGone = useLoaderGone()
   const { preference } = useMotionPreference()
-  const { registerRef, resetTransition, isPopRef, getSavedScroll } = usePageTransition()
-  const { scrollToTop, scrollToY, scrollToElement } = useScroll()
+  const { resetTransition, isPopRef, getSavedScroll } = usePageTransition()
+  const { scrollToTop, scrollToY, scrollToElement, freezeScroll } = useScroll()
 
-  const mainRef = useRef<HTMLElement>(null)
+  // A flag, not an element: true until the first entrance has played (06-TRANSITIONS)
   const isFirstRender = useRef(true)
-
-  // Lets TransitionContext fade this element out when a link is clicked
-  useLayoutEffect(() => {
-    registerRef(mainRef.current)
-    return () => registerRef(null)
-  }, [registerRef])
 
   // Pre-paint, on every navigation (NOT the first load): hide the new page where the
   // enter animation will start from, and put the document back at the top.
   useLayoutEffect(() => {
-    const main = mainRef.current
-    if (!main) return
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-    // A cached page can land inside the exit fade: stop it before snapping
-    gsap.killTweensOf(main)
-    gsap.set(main, { autoAlpha: 0, y: ENTER_OFFSET_Y })
+    // First load: no snap, the PageLoader and the entrance effect below handle it
+    if (isFirstRender.current) return
+    // Stops the exit fade if a cached page landed inside it, and hides the new page where
+    // the enter animation starts from (utils/animations/page-transitions.ts)
+    hidePageForEntrance()
     // ScrollTrigger remembers the PREVIOUS page's scroll position: forget it
     ScrollTrigger.clearScrollMemory("manual")
+    // A trackpad glide outlives the page change: hold scroll input until it is over
+    freezeScroll()
     scrollToTop()
-  }, [pathname, scrollToTop])
+  }, [pathname, scrollToTop, freezeScroll])
 
   // Entrance. Keyed on pathname (re-plays on every navigation) and on loaderGone
   // (first load: wait until the PageLoader has left instead of playing under it).
   useEffect(() => {
-    const main = mainRef.current
-    if (!main || !loaderGone) return
+    if (!loaderGone) return
 
     // Runs once the page is in place: where should the scroll end up?
     const settleScroll = () => {
       resetTransition()
       ScrollTrigger.clearScrollMemory("manual")
       ScrollTrigger.refresh()
+      // The first entrance is done: from now on every pathname change is a navigation to snap
+      isFirstRender.current = false
 
       // Back/forward: land where the visitor was
       if (isPopRef.current) {
         isPopRef.current = false
-        const saved = getSavedScroll(pathname)
+        const saved = getSavedScroll()
         if (saved === null) scrollToTop()
         else scrollToY(saved)
         return
@@ -92,16 +85,9 @@ export function PageShell({ children }: { children: ReactNode }) {
       scrollToTop()
     }
 
-    if (preference === "reduced") {
-      revealPage(main)
-      settleScroll()
-    } else {
-      enterPage(main, settleScroll)
-    }
-
-    return () => {
-      gsap.killTweensOf(main)
-    }
+    // enterPage handles reduced motion itself (reveals without movement) and returns its own
+    // cleanup, which runs on the way out.
+    return enterPage(preference === "reduced", settleScroll)
   }, [
     pathname,
     loaderGone,
@@ -116,8 +102,9 @@ export function PageShell({ children }: { children: ReactNode }) {
 
   return (
     // Ships invisible: the loader covers it, then the entrance reveals it with autoAlpha.
+    // data-anim="page": the page transitions find it by this (never a ref, 05-ANIMATIONS).
     // tabIndex -1 lets the skip link focus it; outline-none stops the browser focus box.
-    <main id="main-content" ref={mainRef} tabIndex={-1} className="invisible outline-none">
+    <main id="main-content" data-anim="page" tabIndex={-1} className="invisible outline-none">
       {children}
     </main>
   )

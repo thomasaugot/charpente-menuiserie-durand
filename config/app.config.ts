@@ -12,15 +12,13 @@ export const appConfig = {
 
   // EmailJS (contact form, sent from the browser). Names of the environment variables are
   // the ones already configured on Vercel: do not rename them.
-  // "?? ''" only satisfies the EmailJS types (send/init require a string); a missing
-  // variable still fails at send time, exactly as before.
+  // NO fallback (11-SECURITY: a missing variable must fail, never degrade): a value is
+  // undefined when its variable is missing, and services/contact-email.ts refuses to send,
+  // naming the missing variable in the error.
   emailjs: {
-    serviceId: process.env.NEXT_PUBLIC_SERVICE_ID ?? "",
-    templateId: process.env.NEXT_PUBLIC_TEMPLATE_ID ?? "",
-    // Read by emailjs.init() in the contact section.
-    publicKey: process.env.NEXT_PUBLIC_PUBLIC_KEY ?? "",
-    // EmailJS public key passed as 4th argument of emailjs.send() by the contact form.
-    // It was hard-coded there; it is a public identifier (it ships to the browser anyway).
-    sendPublicKey: "tJE4pvbpWA5LNecY3",
+    serviceId: process.env.NEXT_PUBLIC_SERVICE_ID,
+    templateId: process.env.NEXT_PUBLIC_TEMPLATE_ID,
+    // EmailJS account public key: registered by emailjs.init() and passed to every send
+    publicKey: process.env.NEXT_PUBLIC_PUBLIC_KEY,
   },
 } as const

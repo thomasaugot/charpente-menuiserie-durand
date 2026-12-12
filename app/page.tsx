@@ -1,25 +1,8 @@
-import dynamic from "next/dynamic"
-import { HomeHero } from "@/components/pages/home/HomeHero"
+import { HomeClient } from "@/components/pages/home/HomeClient"
 
-// Everything below the first screen is loaded as separate chunks (still rendered on the
-// server: the HTML is complete, only the JavaScript arrives later).
-const HomeServices = dynamic(() => import("@/components/pages/home/HomeServices").then((m) => m.HomeServices))
-const HomeGallery = dynamic(() => import("@/components/pages/home/HomeGallery").then((m) => m.HomeGallery))
-const HomeTestimonials = dynamic(() =>
-  import("@/components/pages/home/HomeTestimonials").then((m) => m.HomeTestimonials),
-)
-const HomeContact = dynamic(() => import("@/components/pages/home/HomeContact").then((m) => m.HomeContact))
-
-// Home page (Server Component). The Navbar is mounted by the layout (outside PageShell), the
-// entrance and the <main> landmark by PageShell: this page only lists its sections.
+// Home page (Server Component, no directive). The Navbar is mounted by the layout (outside
+// PageShell), the entrance and the <main> landmark by PageShell; everything client-side
+// lives in HomeClient (PageClient pattern, 04-CLIENT_SERVER).
 export default function Home() {
-  return (
-    <>
-      <HomeHero />
-      <HomeServices />
-      <HomeGallery />
-      <HomeTestimonials />
-      <HomeContact />
-    </>
-  )
+  return <HomeClient />
 }

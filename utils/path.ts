@@ -12,3 +12,8 @@ export function getHash(path: string): string {
   const index = path.indexOf("#")
   return index === -1 ? "" : path.slice(index)
 }
+
+// True on the home page ("/"): section links scroll there, and load "/#section" elsewhere.
+export function isHomePath(pathname: string): boolean {
+  return pathname === "/"
+}

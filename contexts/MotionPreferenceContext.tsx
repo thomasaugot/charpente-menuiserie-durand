@@ -12,7 +12,7 @@ import type { MotionPreference } from "@/types/motion"
 
 // Three layers (05-ANIMATIONS.md):
 // 1. System: the OS-level `prefers-reduced-motion`
-// 2. App override: setPreference("reduced" | "full") from a visible UI toggle (none yet)
+// 2. App override: setPreference("reduced" | "full") from the visible toggle in the footer (components/ui/MotionToggle.tsx)
 // 3. Persistent: the override is kept in localStorage under "motion-preference"
 const STORAGE_KEY = "motion-preference"
 const SYSTEM_QUERY = "(prefers-reduced-motion: reduce)"

@@ -1,45 +1,59 @@
 "use client"
 
-import { SectionLink } from "@/components/layout/SectionLink"
+import { useState } from "react"
 import { IconChevronDown } from "@/components/ui/Icons"
 import { TransitionLink } from "@/components/ui/TransitionLink"
-import { servicesSubmenu } from "@/constants/navigation.constants"
+import { ALL_SERVICES_LINK, servicesSubmenu } from "@/constants/navigation.constants"
 
 interface NavbarServicesDropdownProps {
-  // Id of the home section the "Services" link scrolls to
-  target: string
+  // Text of the link ("Nos Services")
+  label: string
   isActive: boolean
   // Classes of a navbar link in its active / inactive look (shared with the other links)
   linkClassName: string
 }
 
-// "Services" entry of the desktop navbar: scrolls to the services section, and on hover or
-// keyboard focus opens a panel listing every service page (two columns).
-export function NavbarServicesDropdown({ target, isActive, linkClassName }: NavbarServicesDropdownProps) {
+// "Services" entry of the desktop navbar: opens the /services page, and on hover or
+// keyboard focus opens a panel listing every service page (two columns), as on the old site.
+// The panel opens in CSS (hover / focus-within). After a service is clicked, the pointer is
+// still over it and the link keeps the focus, so CSS alone would leave it open: `isDismissed`
+// forces it shut (and the link is blurred) until the pointer leaves the entry.
+export function NavbarServicesDropdown({ label, isActive, linkClassName }: NavbarServicesDropdownProps) {
+  const [isDismissed, setIsDismissed] = useState(false)
+
+  const closeAfterClick = () => {
+    setIsDismissed(true)
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  }
+
   return (
-    <div className="group relative">
-      <SectionLink
-        target={target}
-        aria-current={isActive ? "location" : undefined}
+    <div className="group relative" onPointerLeave={() => setIsDismissed(false)}>
+      <TransitionLink
+        href={ALL_SERVICES_LINK.href}
+        aria-current={isActive ? "page" : undefined}
         aria-haspopup="true"
         className={linkClassName}
       >
         <span className="inline-flex items-center gap-1.5">
-          Services
-          <IconChevronDown size={14} className="transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180" />
+          {label}
+          <IconChevronDown
+            className={`size-3 transition-transform duration-200 ${isDismissed ? "" : "group-focus-within:rotate-180 group-hover:rotate-180"}`}
+          />
         </span>
-      </SectionLink>
+      </TransitionLink>
 
       {/* Panel: hidden until the group is hovered or holds the keyboard focus */}
-      <div className="invisible absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <div className="border-paper/35 bg-paper/90 shadow-menu w-140 rounded-2xl border p-4 backdrop-blur-xl">
-          <p className="text-label font-display text-text/60 px-2 pb-2">Tous nos services</p>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+      <div
+        className={`invisible absolute top-full -left-24 pt-4 opacity-0 transition-[opacity,visibility] duration-200 ${isDismissed ? "" : "group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"}`}
+      >
+        <div className="bg-paper/95 border-border w-125 rounded-lg border p-4 shadow-lg backdrop-blur-md">
+          <ul className="grid grid-cols-2 gap-2">
             {servicesSubmenu.map((service) => (
               <li key={service.slug}>
                 <TransitionLink
                   href={`/services/${service.slug}`}
-                  className="keyboard-focus-ring text-body-sm font-display text-text/90 hover:bg-primary/10 hover:text-primary block rounded-xl px-3 py-2 transition-colors duration-200"
+                  onClick={closeAfterClick}
+                  className="keyboard-focus-ring text-body text-text hover:bg-surface-2 hover:text-primary-text block rounded p-3 transition-colors duration-200"
                 >
                   {service.title}
                 </TransitionLink>

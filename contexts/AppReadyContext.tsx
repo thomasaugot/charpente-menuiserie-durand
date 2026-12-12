@@ -25,13 +25,14 @@ export function AppReadyProvider({ children }: { children: ReactNode }) {
   const markReady = useCallback(() => setAppReady(true), [])
   const markLoaderGone = useCallback(() => setLoaderGone(true), [])
 
-  // The page cannot be scrolled while the loader covers it (locked here, not in components).
+  // While appReady is false the page cannot be scrolled (05-ANIMATIONS: locked here, not in
+  // components).
   useEffect(() => {
-    document.body.style.overflow = loaderGone ? "" : "hidden"
+    document.body.style.overflow = appReady ? "" : "hidden"
     return () => {
       document.body.style.overflow = ""
     }
-  }, [loaderGone])
+  }, [appReady])
 
   const value = useMemo(
     () => ({ appReady, markReady, loaderGone, markLoaderGone }),

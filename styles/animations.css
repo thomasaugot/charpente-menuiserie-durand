@@ -3,25 +3,6 @@
    Everything triggered by scroll or by a page event is GSAP (utils/animations/).
    ──────────────────────────────────────────────────────────────────────────── */
 
-/* Marquee: two rows of logos/photos sliding in opposite directions (track holds the list twice) */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-
-@utility animate-marquee-left  { animation: marquee-left  80s linear infinite; }
-@utility animate-marquee-right { animation: marquee-right 90s linear infinite; }
-
-/* Hovering the track pauses both rows */
-.marquee-track:hover .animate-marquee-left,
-.marquee-track:hover .animate-marquee-right {
-  animation-play-state: paused;
-}
-
 /* Reduced motion: loops stop being loops, transitions become instant */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -30,3 +11,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Reviews marquee (home testimonials): the doubled list slides left by half its width, then
+   loops. Paused on hover/focus by the component. Stops under reduced motion (rule above). */
+@keyframes reviews-marquee { to { transform: translateX(-50%); } }
+@utility animate-reviews-marquee { animation: reviews-marquee 60s linear infinite; }

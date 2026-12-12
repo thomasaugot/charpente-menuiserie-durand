@@ -1,183 +1,150 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useState } from "react"
 import { MenuToggle } from "@/components/layout/MenuToggle"
 import { SectionLink } from "@/components/layout/SectionLink"
-import { IconFacebook, IconInstagram, IconPhone } from "@/components/ui/Icons"
+import { Button } from "@/components/ui/Button"
+import { IconArrowRight, IconChevronDown, IconFacebook, IconInstagram, IconLocation, IconPhone } from "@/components/ui/Icons"
 import { Modal } from "@/components/ui/Modal"
 import { TransitionLink } from "@/components/ui/TransitionLink"
-import { PHONE_DISPLAY, PHONE_RAW, SOCIAL } from "@/constants/contact.constants"
-import { navItems, servicesSubmenu } from "@/constants/navigation.constants"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initMenuReveal } from "@/utils/animations/menu-reveal"
-
-// id of the dialog, referenced by aria-controls on the toggle buttons
-const MENU_ID = "mobile-menu"
-
-// Width from which the desktop navbar replaces this menu (Tailwind `lg`)
-const DESKTOP_QUERY = "(min-width: 1024px)"
-
-// Look of a numbered row of the menu
-const ROW_CLASSES = "group border-paper/70 flex w-full items-center gap-4 border-b py-4"
-
-// Colour of a row title / its arrow, depending on whether the row is the current one
-const TITLE_ACTIVE = "text-primary"
-const TITLE_INACTIVE = "text-text/95 group-hover:text-primary"
-const ARROW_INACTIVE = "text-text/45 group-hover:translate-x-1 group-hover:text-primary"
+import { BUTTON_VARIANT_CLASSES } from "@/constants/button-styles.constants"
+import { ADDRESS, PHONE_DISPLAY, PHONE_RAW, SOCIAL_NETWORKS } from "@/constants/contact.constants"
+import {
+  MOBILE_MENU_COPY,
+  MOBILE_MENU_ID,
+  MOBILE_SERVICES_LIST_ID,
+  NAV_LABELS,
+  navItems,
+  ALL_SERVICES_LINK,
+  servicesSubmenu,
+} from "@/constants/navigation.constants"
+import { FIRM_NAME, LOGO, NEW_TAB_NOTE, QUOTE_ACTION } from "@/constants/site.constants"
+import { useMobileMenu } from "@/hooks/useMobileMenu"
 
 interface MobileMenuProps {
-  // Id of the home section on screen
+  // Id of the home section on screen: its link turns orange
   activeSection: string
 }
 
-// Menu of phones and tablets: a round button opens a full-screen dialog holding the numbered
-// links, the quote button, the phone number and the social links. It must stay inside the
-// window at any width: the dialog is exactly the viewport and its content shrinks to fit.
+// Icon of each social network
+const NETWORK_ICONS = { facebook: IconFacebook, instagram: IconInstagram }
+
+// Look of a top-level row of the menu. Rows are separated by space only (house rule: no lines).
+const ROW_CLASSES = "text-card-title flex w-full items-center justify-between py-2 transition-colors duration-200"
+
+// The full-screen white menu of the old site, below lg: the hamburger opens a <dialog>
+// (Modal) holding its own top row (logo + close), the links ("Nos Services" unfolds the
+// service pages), a dark "Contact direct" card, an hours card and the quote button.
+// useMobileMenu owns the state; this file only draws it.
 export function MobileMenu({ activeSection }: MobileMenuProps) {
-  const { preference } = useMotionPreference()
-  const [isOpen, setIsOpen] = useState(false)
-  // true from the opening until the closing fade is over (the dialog keeps its content on
-  // screen while it fades out, so the rows must not be hidden again the moment isOpen flips)
-  const [contentShown, setContentShown] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-
-  const openMenu = () => {
-    setContentShown(true)
-    setIsOpen(true)
-  }
-
-  const closeMenu = () => {
-    setIsOpen(false)
-    setServicesOpen(false)
-  }
-
-  // The panel and its rows animate in each time the menu opens
-  const rootRef = useGSAPAnimations<HTMLDivElement>(
-    () => ({ critical: contentShown ? [(root) => initMenuReveal(root, preference === "reduced")] : [] }),
-    [contentShown, preference],
-  )
-
-  // Growing the window past lg while the menu is open: close it, the desktop navbar takes over
-  // (a modal <dialog> hidden by CSS would otherwise keep the page inert)
-  useEffect(() => {
-    if (!isOpen) return
-    const media = window.matchMedia(DESKTOP_QUERY)
-    const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setIsOpen(false)
-        setServicesOpen(false)
-      }
-    }
-    media.addEventListener("change", onChange)
-    return () => media.removeEventListener("change", onChange)
-  }, [isOpen])
+  const { isOpen, servicesOpen, openMenu, closeMenu, toggleServices, handleClosed } = useMobileMenu()
 
   return (
     <>
-      <div className="lg:hidden">
-        <MenuToggle isOpen={false} onToggle={openMenu} controlsId={MENU_ID} />
-      </div>
+      <MenuToggle isOpen={false} onToggle={openMenu} controlsId={MOBILE_MENU_ID} />
 
       <Modal
-        id={MENU_ID}
+        id={MOBILE_MENU_ID}
         isOpen={isOpen}
         onClose={closeMenu}
-        // Closing: fade out while drifting 12px up, the mirror of the opening
         exitOffsetY={-12}
-        onClosed={() => setContentShown(false)}
-        title="Navigation"
-        className="bg-paper/75 backdrop-blur-xl lg:hidden"
+        onClosed={handleClosed}
+        title={NAV_LABELS.menuDialog}
+        className="bg-paper lg:hidden"
       >
-        {/* Same button, same spot, now closing the menu */}
-        <MenuToggle isOpen onToggle={closeMenu} controlsId={MENU_ID} />
+        {/* Top row: same height and spots as the navbar, the close button where the hamburger was */}
+        <div className="flex shrink-0 items-center justify-between px-6 py-4">
+          <Image src={LOGO.src} alt={FIRM_NAME} width={LOGO.width} height={LOGO.height} className="h-14 w-auto" />
+          <MenuToggle isOpen onToggle={closeMenu} controlsId={MOBILE_MENU_ID} />
+        </div>
 
-        <div ref={rootRef} className="invisible flex min-h-0 flex-1 flex-col">
-          <div className="border-paper/70 flex items-center border-b px-8 pt-6 pb-5">
-            <Image src="/assets/images/logo.png" alt="Charpente Menuiserie Durand" width={48} height={48} />
-          </div>
-
-          <nav aria-label="Navigation principale" className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-8">
-            <ul className="flex flex-col">
-              {navItems.map((item, index) => {
+        {/* data-lenis-prevent: the menu is taller than a phone screen and scrolls itself (05-ANIMATIONS) */}
+        <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto">
+          <nav aria-label={NAV_LABELS.mainNav} className="px-6 py-8">
+            <ul className="flex flex-col gap-4">
+              {navItems.map((item) => {
                 const isActive = activeSection === item.target
-                const number = String(index + 1).padStart(2, "0")
 
-                if (item.text === "Services") {
+                if (item.hasSubmenu) {
                   return (
-                    <li key={item.id} data-anim="menu-item" className="invisible">
-                      <button
-                        type="button"
-                        onClick={() => setServicesOpen((previous) => !previous)}
+                    <li key={item.id}>
+                      <Button
+                        variant="bare"
+                        size="none"
+                        onClick={toggleServices}
                         aria-expanded={servicesOpen}
-                        aria-controls="mobile-services-list"
-                        className={`keyboard-focus-ring ${ROW_CLASSES}`}
+                        aria-controls={MOBILE_SERVICES_LIST_ID}
+                        className={`${ROW_CLASSES} text-text hover:text-primary-text`}
                       >
-                        <span className="text-body-sm font-mono text-text/55 w-6 shrink-0 select-none">{number}</span>
-                        <span
-                          className={`text-heading font-display transition-colors duration-200 ${servicesOpen ? TITLE_ACTIVE : TITLE_INACTIVE}`}
-                        >
-                          {item.text}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`text-body ml-auto transition-all duration-200 ${
-                            servicesOpen ? "text-primary rotate-90" : ARROW_INACTIVE
-                          }`}
-                        >
-                          →
-                        </span>
-                      </button>
+                        {item.text}
+                        <IconChevronDown
+                          className={`size-4 shrink-0 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                        />
+                      </Button>
 
-                      {/* Sub-list: opens by growing from 0 to its natural height */}
+                      {/* Service pages: unfold by growing from 0 to their natural height */}
                       <div
-                        id="mobile-services-list"
+                        id={MOBILE_SERVICES_LIST_ID}
+                        aria-hidden={!servicesOpen}
                         inert={!servicesOpen}
-                        className={`border-paper/70 grid transition-[grid-template-rows,opacity] duration-200 ${
-                          servicesOpen ? "grid-rows-[1fr] border-b opacity-100" : "grid-rows-[0fr] opacity-0"
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ${
+                          servicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                         }`}
                       >
-                        <ul className="overflow-hidden">
-                          {servicesSubmenu.map((service) => (
-                            <li key={service.slug}>
+                        <div className="overflow-hidden">
+                          <ul className="brick-bg mt-3 grid grid-cols-1 gap-3 rounded-lg p-4">
+                            <li>
                               <TransitionLink
-                                href={`/services/${service.slug}`}
+                                href={ALL_SERVICES_LINK.href}
                                 onClick={closeMenu}
-                                className="keyboard-focus-ring text-body font-display text-text/80 hover:text-primary block py-2.5 pr-2 pl-10 transition-colors duration-200"
+                                className="keyboard-focus-ring text-body font-display text-primary-text hover:bg-paper block rounded px-3 py-2 transition-colors duration-200"
                               >
-                                {service.title}
+                                {ALL_SERVICES_LINK.label}
                               </TransitionLink>
                             </li>
-                          ))}
-                        </ul>
+                            {servicesSubmenu.map((service) => (
+                              <li key={service.slug}>
+                                <TransitionLink
+                                  href={`/services/${service.slug}`}
+                                  onClick={closeMenu}
+                                  className="keyboard-focus-ring text-body text-text hover:bg-paper hover:text-primary-text block rounded px-3 py-2 transition-colors duration-200"
+                                >
+                                  {service.title}
+                                </TransitionLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </li>
                   )
                 }
 
+                // An entry with a page of its own ("Nos Réalisations")
+                if (item.href) {
+                  return (
+                    <li key={item.id}>
+                      <TransitionLink
+                        href={item.href}
+                        onClick={closeMenu}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`keyboard-focus-ring ${ROW_CLASSES} ${isActive ? "text-primary-text" : "text-text hover:text-primary-text"}`}
+                      >
+                        {item.text}
+                      </TransitionLink>
+                    </li>
+                  )
+                }
+
                 return (
-                  <li key={item.id} data-anim="menu-item" className="invisible">
+                  <li key={item.id}>
                     <SectionLink
                       target={item.target}
                       onNavigate={closeMenu}
-                      aria-current={isActive ? "location" : undefined}
-                      className={ROW_CLASSES}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`${ROW_CLASSES} ${isActive ? "text-primary-text" : "text-text hover:text-primary-text"}`}
                     >
-                      <span className="text-body-sm font-mono text-text/55 w-6 shrink-0 select-none">{number}</span>
-                      <span
-                        className={`text-heading font-display transition-colors duration-200 ${isActive ? TITLE_ACTIVE : TITLE_INACTIVE}`}
-                      >
-                        {item.text}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`text-body ml-auto transition-all duration-200 ${
-                          isActive ? "text-primary" : ARROW_INACTIVE
-                        }`}
-                      >
-                        →
-                      </span>
+                      {item.text}
                     </SectionLink>
                   </li>
                 )
@@ -185,43 +152,77 @@ export function MobileMenu({ activeSection }: MobileMenuProps) {
             </ul>
           </nav>
 
-          {/* Quote button, phone and social links */}
-          <div data-anim="menu-footer" className="border-paper/70 invisible flex flex-col gap-3 border-t px-8 pt-5 pb-10">
-            <SectionLink
-              target="contact"
-              onNavigate={closeMenu}
-              className="bg-primary text-on-primary text-button font-display rounded-full py-4 text-center transition-transform active:scale-95"
-            >
-              Demander un Devis
-            </SectionLink>
-            <div className="flex items-center justify-center gap-3">
-              <a
-                href={`tel:${PHONE_RAW}`}
-                className="keyboard-focus-ring text-body-sm font-display text-text/85 hover:text-primary flex items-center gap-2 py-2 transition-colors duration-200"
-              >
-                <IconPhone size={13} className="text-primary" />
-                {PHONE_DISPLAY}
-              </a>
-              <span aria-hidden="true" className="bg-text/20 h-4 w-px" />
-              <a
-                href={SOCIAL.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook (s'ouvre dans un nouvel onglet)"
-                className="keyboard-focus-ring text-text/65 hover:text-primary p-3 transition-colors duration-200"
-              >
-                <IconFacebook size={22} />
-              </a>
-              <a
-                href={SOCIAL.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram (s'ouvre dans un nouvel onglet)"
-                className="keyboard-focus-ring text-text/65 hover:text-primary p-3 transition-colors duration-200"
-              >
-                <IconInstagram size={22} />
-              </a>
+          <div className="mb-8 flex flex-col gap-4 px-6">
+            {/* Direct contact: phone and address */}
+            <div className="bg-text rounded-xl p-6">
+              <p className="text-card-title-sm text-paper mb-4">{MOBILE_MENU_COPY.contactTitle}</p>
+              <TransitionLink href={`tel:${PHONE_RAW}`} className="keyboard-focus-ring group mb-4 flex items-center gap-4">
+                <span className="bg-primary text-on-primary rounded-full p-3 transition-transform duration-200 group-hover:scale-110">
+                  <IconPhone className="size-4.5 shrink-0" />
+                </span>
+                <span>
+                  <span className="text-card-title-sm text-paper block">{PHONE_DISPLAY}</span>
+                  <span className="text-body-sm text-paper/75 block">{MOBILE_MENU_COPY.callNote}</span>
+                </span>
+              </TransitionLink>
+              <div className="flex items-start gap-4">
+                <span className="bg-primary text-on-primary rounded-full p-3">
+                  <IconLocation className="size-4.5 shrink-0" />
+                </span>
+                <address className="text-list-title text-paper not-italic">
+                  {ADDRESS.street}
+                  <br />
+                  {ADDRESS.city}
+                </address>
+              </div>
             </div>
+
+            {/* Opening hours */}
+            <div className="brick-bg rounded-xl p-6">
+              <p className="text-card-title-sm text-text mb-4">{MOBILE_MENU_COPY.hoursTitle}</p>
+              <dl className="flex flex-col gap-2">
+                <div className="flex justify-between">
+                  <dt className="text-body text-text-muted">{MOBILE_MENU_COPY.weekdays}</dt>
+                  <dd className="text-list-title text-text">{MOBILE_MENU_COPY.weekdayHours}</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-body text-text-muted">{MOBILE_MENU_COPY.weekend}</dt>
+                  <dd className="text-body text-text-subtle">{MOBILE_MENU_COPY.closed}</dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Social networks: the top bar holding them is hidden on phones */}
+            <div className="flex gap-3">
+              {SOCIAL_NETWORKS.map((network) => {
+                const Icon = NETWORK_ICONS[network.key]
+                return (
+                  <TransitionLink
+                    key={network.key}
+                    href={network.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${network.label} ${NEW_TAB_NOTE}`}
+                    className="keyboard-focus-ring bg-primary text-on-primary hover:bg-primary-hover text-button font-display flex items-center gap-3 px-5 py-3 transition-colors duration-200"
+                  >
+                    <Icon className="size-5 shrink-0" />
+                    {network.label}
+                  </TransitionLink>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Quote button */}
+          <div className="px-6 pb-8">
+            <TransitionLink
+              href={QUOTE_ACTION.href}
+              onClick={closeMenu}
+              className={`keyboard-focus-ring group flex w-full items-center justify-center py-4 shadow-lg ${BUTTON_VARIANT_CLASSES.filled}`}
+            >
+              {QUOTE_ACTION.label}
+              <IconArrowRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </TransitionLink>
           </div>
         </div>
       </Modal>

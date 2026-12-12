@@ -1,82 +1,50 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { useGSAP } from "@/lib/gsap"
-import { useAppReady, useMarkLoaderGone } from "@/hooks/useAppReady"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initLoader, exitLoader } from "@/utils/animations/loader-animations"
-import { announce } from "@/utils/announce"
-import { LOADER_MIN_DURATION_MS } from "@/constants/loader.constants"
+import { usePageLoader } from "@/hooks/usePageLoader"
+import { LOADER_MARK } from "@/constants/loader.constants"
+import { FIRM_NAME } from "@/constants/site.constants"
+import { LOADER_LABELS } from "@/constants/ui.constants"
+
+// Panel classes: both cover the screen and hold the mark at the same place; the animation clips
+// them along the diagonal channel of the mark, so one shows the black C, the other the orange D.
+// Twice the screen in each direction (-inset-1/2, mark still centred): sliding them never
+// uncovers the screen edges, only the diagonal gap between the two halves shows the ground.
+const PANEL_CLASSES = "bg-bg absolute -inset-1/2 flex items-center justify-center px-6"
 
 // Full-screen overlay of the INITIAL load only (later navigations are a content crossfade).
-// Same look as the old AppLoader: white screen, the company logo, three pulsing dots.
-// Mounted once in Providers, as a sibling of PageShell. Hands over to the page by calling
+// Built from the logo itself: the C/D mark is two pieces whose diagonal arms run parallel with
+// a white channel between them. The C slides into place first, then the D slides along the
+// diagonal and fits against it (like setting one piece of a joint, then the other), over a mid
+// grey ground so the white halves and the closing gap are clearly seen; then the screen splits along the
+// very same channel and the two halves pull apart, the page already starting its entrance. No illustration, no photo, nothing loops.
+// Mounted once in Providers, as a sibling of PageShell. usePageLoader owns its life and calls
 // markLoaderGone(), which unlocks every entrance animation gated on `loaderGone`.
 export function PageLoader() {
-  const appReady = useAppReady()
-  const markLoaderGone = useMarkLoaderGone()
-  const { preference } = useMotionPreference()
-  const reduced = preference === "reduced"
-
-  const [visible, setVisible] = useState(true)
-  const rootRef = useRef<HTMLDivElement>(null)
-  // Stamped inside the effect: Date.now() during render would be impure
-  const startTime = useRef(0)
-  const exitStarted = useRef(false)
-
-  // The loader plays from the very first paint, so it cannot use useGSAPAnimations (which
-  // waits for loaderGone, i.e. for this loader to leave). useGSAP scopes and reverts the tweens.
-  useGSAP(
-    () => {
-      const root = rootRef.current
-      if (!root) return
-      startTime.current = Date.now()
-      initLoader(root, reduced)
-    },
-    { scope: rootRef, dependencies: [reduced], revertOnUpdate: true },
-  )
-
-  // Once the app is ready AND the minimum display time has passed, the loader leaves
-  useEffect(() => {
-    if (!appReady || exitStarted.current) return
-    exitStarted.current = true
-    const remaining = Math.max(0, LOADER_MIN_DURATION_MS - (Date.now() - startTime.current))
-    const timer = window.setTimeout(() => {
-      const root = rootRef.current
-      if (!root) return
-      exitLoader(root, reduced, () => {
-        setVisible(false)
-        markLoaderGone()
-        announce("Page chargée")
-      })
-    }, remaining)
-    return () => window.clearTimeout(timer)
-  }, [appReady, reduced, markLoaderGone])
+  const visible = usePageLoader()
 
   if (!visible) return null
 
   return (
-    <div
-      ref={rootRef}
-      role="status"
-      aria-label="Chargement"
-      className="z-loader bg-bg fixed inset-0 flex items-center justify-center"
-    >
-      <div data-anim="loader-content" className="invisible flex flex-col items-center gap-5">
-        <Image
-          src="/assets/images/logo.png"
-          alt="Charpente Menuiserie Durand"
-          width={240}
-          height={60}
-          priority
-        />
-        <div aria-hidden="true" className="flex items-center gap-2">
-          <span data-anim="loader-dot" className="bg-primary block h-1.5 w-1.5 rounded-full" />
-          <span data-anim="loader-dot" className="bg-primary block h-1.5 w-1.5 rounded-full" />
-          <span data-anim="loader-dot" className="bg-primary block h-1.5 w-1.5 rounded-full" />
+    <div id="page-loader" role="status" aria-label={LOADER_LABELS.status} className="z-loader bg-bg fixed inset-0 overflow-hidden">
+      {/* Mid grey ground (charcoal at 30% over the white base), seen only in the gap while the
+          halves close; removed with the base when the screen splits */}
+      <div id="page-loader-ground" aria-hidden="true" className="bg-text/30 absolute inset-0" />
+      {/* Panels: visible from the first paint (found by data-loader-panel, not data-anim) */}
+      {(["c", "d"] as const).map((half) => (
+        <div key={half} data-loader-panel={half} className={PANEL_CLASSES}>
+          <div data-anim="loader-mark" className="invisible">
+            <Image
+              src={LOADER_MARK.src}
+              alt={half === "c" ? FIRM_NAME : ""}
+              width={LOADER_MARK.width}
+              height={LOADER_MARK.height}
+              className="h-auto w-64 md:w-[26rem]"
+              preload
+            />
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   )
 }

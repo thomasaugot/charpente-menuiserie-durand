@@ -1,123 +1,134 @@
 "use client"
 
-import { IconFacebook, IconInstagram, IconLocation, IconMail, IconPhone } from "@/components/ui/Icons"
+import { IconLocation, IconMail } from "@/components/ui/Icons"
+import { MotionToggle } from "@/components/ui/MotionToggle"
+import { PhoneLink } from "@/components/ui/PhoneLink"
 import { TransitionLink } from "@/components/ui/TransitionLink"
-import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_RAW, SOCIAL } from "@/constants/contact.constants"
-import { useGSAPAnimations } from "@/hooks/useGSAPAnimations"
-import { useMotionPreference } from "@/hooks/useMotionPreference"
-import { initScrollReveal } from "@/utils/animations/scroll-reveal"
+import { ADDRESS, EMAIL } from "@/constants/contact.constants"
+import {
+  FOOTER_COPYRIGHT_START_YEAR,
+  FOOTER_CREDIT,
+  FOOTER_HOURS,
+  FOOTER_LEGAL_LINKS,
+  FOOTER_TITLES,
+} from "@/constants/footer.constants"
+import { AREA_PAGES } from "@/constants/area-pages.constants"
+import { NAV_LABELS, navItems } from "@/constants/navigation.constants"
+import { FIRM_LEGAL_NAME, FIRM_NAME, NEW_TAB_NOTE } from "@/constants/site.constants"
 
-// Style of the small orange headings of the footer columns
-const COLUMN_TITLE_CLASSES = "text-label font-display text-primary"
+// White headings of the Navigation / Hours / Zone columns
+const COLUMN_TITLE_CLASSES = "text-card-title font-display text-paper mb-6"
 
-// Style of the footer links: grey that turns white on hover
-const FOOTER_LINK_CLASSES = "keyboard-focus-ring font-display text-paper/80 hover:text-paper transition-colors"
+// Footer links: white, orange on hover
+const FOOTER_LINK_CLASSES = "keyboard-focus-ring font-display text-paper hover:text-primary-light transition-colors duration-300"
 
-// Site footer: company identity, contact details, social links, legal links and credits.
-// Its three columns fade up as the footer scrolls into view.
-// `currentYear` comes from the Server Component layout: reading the clock during a client
-// render would be impure (15-CHECKLIST N) and could differ between server and browser.
+// Site footer, the same as the previous site (cmdurand-2.0), on the dark charcoal ground:
+// - From lg, two halves. Left: the firm name in orange, then address, phone and email, each
+//   with an orange icon. Right, in two columns: "Navigation" (the home page sections) and
+//   "Horaires d'ouverture" (weekdays / weekend) with "Zone d'intervention" under it.
+// - Bottom: copyright and credit on the left, legal links on the right, plus the site's
+//   reduced-motion switch (05-ANIMATIONS, layer 2).
+// Differences from 2.0, on purpose: no divider lines (house rule: space only), every text at
+// 16px or more, real links instead of clickable divs.
+// `currentYear` comes from the Server Component layout (reading the clock in a client render is impure).
 export function Footer({ currentYear }: { currentYear: number }) {
-  const { preference } = useMotionPreference()
-  const rootRef = useGSAPAnimations<HTMLElement>(
-    () => ({
-      critical: [(root) => initScrollReveal(root, preference === "reduced", { y: 20, duration: 0.5, stagger: 0.15 })],
-    }),
-    [preference],
-  )
-
   return (
-    <footer ref={rootRef} id="footer" className="bg-text text-paper relative overflow-hidden">
-      <div aria-hidden="true" className="brick-texture pointer-events-none absolute inset-0 opacity-18" />
-
-      <div className="relative z-10 mx-auto max-w-350 px-6 pt-14 pb-10 md:px-10 md:pt-16 md:pb-12 lg:px-16">
-        <div className="mb-12 grid grid-cols-1 gap-10 md:mb-14 md:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-14">
-          {/* Company identity */}
-          <div data-anim="scroll-reveal" className="invisible flex flex-col gap-5">
-            <h2 className="text-subheading font-display text-primary">Charpente Menuiserie Durand</h2>
-            <p className="text-body font-display text-paper/80">
-              Artisan charpentier et menuisier en Loire-Atlantique, spécialisé dans la charpente traditionnelle,
-              industrielle et les menuiseries sur mesure.
-            </p>
-          </div>
-
+    <footer id="footer" className="bg-text text-paper relative px-6 py-12 lg:px-12 lg:py-16">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 grid grid-cols-1 gap-10 lg:mb-16 lg:grid-cols-2 lg:gap-16">
           {/* Contact */}
-          <div data-anim="scroll-reveal" className="invisible flex flex-col gap-5">
-            <h3 className={COLUMN_TITLE_CLASSES}>Contact</h3>
-            <div className="flex flex-col gap-3">
-              <div className="flex items-start gap-3">
-                <IconLocation size={17} className="text-primary mt-1 shrink-0" />
-                <address className="text-body font-display text-paper/80 not-italic">
-                  <p>Sarl Charpente Menuiserie Durand</p>
-                  <p>{ADDRESS.street}</p>
-                  <p>{ADDRESS.city}</p>
+          <div data-anim="scroll-reveal-columns" className="invisible">
+            <h2 className="text-heading-sm font-display text-primary-light mb-6">{FIRM_NAME}</h2>
+            <div className="flex flex-col gap-5">
+              <div className="flex items-start gap-4">
+                <IconLocation className="text-primary mt-1 size-5 shrink-0" />
+                <address className="text-lead font-display text-paper">
+                  {FIRM_LEGAL_NAME}
+                  <br />
+                  {ADDRESS.street}
+                  <br />
+                  {ADDRESS.city}
                 </address>
               </div>
-              <a href={`mailto:${EMAIL}`} className={`${FOOTER_LINK_CLASSES} flex items-center gap-3 text-left`}>
-                <IconMail size={17} className="text-primary shrink-0" />
-                <span className="text-body">{EMAIL}</span>
-              </a>
-              <a href={`tel:${PHONE_RAW}`} className={`${FOOTER_LINK_CLASSES} flex items-center gap-3 text-left`}>
-                <IconPhone size={15} className="text-primary shrink-0" />
-                <span className="text-body">{PHONE_DISPLAY}</span>
-              </a>
+              <PhoneLink className="text-lead font-display text-paper hover:text-primary-light gap-4" iconClassName="size-4.5 text-primary" />
+              <TransitionLink href={`mailto:${EMAIL}`} className={`${FOOTER_LINK_CLASSES} flex items-start gap-4`}>
+                <IconMail className="text-primary mt-1 size-5 shrink-0" />
+                <span className="text-lead text-inherit break-all md:break-normal">{EMAIL}</span>
+              </TransitionLink>
             </div>
           </div>
 
-          {/* Social */}
-          <div data-anim="scroll-reveal" className="invisible flex flex-col gap-5">
-            <h3 className={COLUMN_TITLE_CLASSES}>Suivez-nous</h3>
-            <a
-              href={SOCIAL.facebook}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook (s'ouvre dans un nouvel onglet)"
-              className={`${FOOTER_LINK_CLASSES} group inline-flex w-fit items-center gap-3`}
-            >
-              <span className="bg-paper/10 group-hover:bg-primary rounded-lg p-3 transition-colors duration-300">
-                <IconFacebook size={22} className="text-paper" />
-              </span>
-              <span className="text-body">Facebook</span>
-            </a>
-            <a
-              href={SOCIAL.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram (s'ouvre dans un nouvel onglet)"
-              className={`${FOOTER_LINK_CLASSES} group inline-flex w-fit items-center gap-3`}
-            >
-              <span className="bg-paper/10 group-hover:bg-primary rounded-lg p-3 transition-colors duration-300">
-                <IconInstagram size={22} className="text-paper" />
-              </span>
-              <span className="text-body">Instagram</span>
-            </a>
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+            {/* Navigation: the sections of the home page */}
+            <nav data-anim="scroll-reveal-columns" aria-label={FOOTER_TITLES.navigation} className="invisible">
+              <h3 className={COLUMN_TITLE_CLASSES}>{FOOTER_TITLES.navigation}</h3>
+              <ul className="flex flex-col gap-3">
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <TransitionLink href={item.href ?? `/#${item.target}`} className={`${FOOTER_LINK_CLASSES} text-lead`}>
+                      {item.text}
+                    </TransitionLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Hours and area served */}
+            <div data-anim="scroll-reveal-columns" className="invisible">
+              <h3 className={COLUMN_TITLE_CLASSES}>{FOOTER_TITLES.hours}</h3>
+              <dl className="flex flex-col gap-4">
+                {FOOTER_HOURS.map(({ days, time, open }) => (
+                  <div key={days} className="flex items-center justify-between gap-4">
+                    <dt className="text-lead font-display text-paper/80">{days}</dt>
+                    <dd className={`text-lead font-display ${open ? "text-paper font-semibold" : "text-paper/70"}`}>{time}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h3 className={`${COLUMN_TITLE_CLASSES} mt-10`}>{FOOTER_TITLES.zone}</h3>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {AREA_PAGES.map((area) => (
+                  <li key={area.slug}>
+                    <TransitionLink href={`/charpentier/${area.slug}`} className={`${FOOTER_LINK_CLASSES} text-lead`}>
+                      {area.name}
+                    </TransitionLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-paper/10 flex flex-col items-center justify-between gap-4 border-t pt-6 md:pt-7 md:flex-row">
-          <nav aria-label="Informations légales" className="flex flex-col gap-3 text-center md:flex-row md:gap-6">
-            <TransitionLink href="/politique-de-confidentialite" className={`${FOOTER_LINK_CLASSES} text-body-sm`}>
-              Politique de Confidentialité
-            </TransitionLink>
-            <TransitionLink href="/conditions-generales-utilisation" className={`${FOOTER_LINK_CLASSES} text-body-sm`}>
-              Conditions Générales d&apos;Utilisation
-            </TransitionLink>
+        {/* Bottom bar, set apart by space only */}
+        <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
+          <div>
+            <p className="text-lead font-display text-paper mb-1">
+              &copy; {FOOTER_COPYRIGHT_START_YEAR} - {currentYear} {FIRM_LEGAL_NAME}
+            </p>
+            <p className="text-lead font-display text-paper/70">
+              {FOOTER_CREDIT.label}{" "}
+              <TransitionLink
+                href={FOOTER_CREDIT.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${FOOTER_CREDIT.name} ${NEW_TAB_NOTE}`}
+                className="keyboard-focus-ring text-primary-light hover:underline"
+              >
+                {FOOTER_CREDIT.name}
+              </TransitionLink>
+            </p>
+          </div>
+          <MotionToggle />
+          <nav aria-label={NAV_LABELS.legalNav} className="flex flex-col gap-3 md:flex-row md:gap-6">
+            {FOOTER_LEGAL_LINKS.map((link) => (
+              <TransitionLink key={link.href} href={link.href} className={`${FOOTER_LINK_CLASSES} text-lead`}>
+                {link.label}
+              </TransitionLink>
+            ))}
           </nav>
-          <p className="text-body-sm font-display text-paper/80 text-center">
-            &copy; 2020 – {currentYear} Sarl Charpente Menuiserie Durand. Site développé par{" "}
-            <a
-              href="https://www.helloimtom.dev/fr"
-              target="_blank"
-              rel="noreferrer"
-              className="keyboard-focus-ring hover:text-paper underline underline-offset-2 transition-colors"
-            >
-              Thomas Augot
-            </a>
-            .
-          </p>
         </div>
       </div>
+
     </footer>
   )
 }

@@ -6,11 +6,11 @@ import { appConfig } from "@/config/app.config"
 export const rootMetadata: Metadata = {
   metadataBase: new URL(appConfig.siteUrl),
   title: {
-    default: "Charpente Menuiserie Durand | Missillac (44) | Loire-Atlantique",
+    default: "Charpente Menuiserie Durand | Charpentier à Missillac, Pontchâteau, Loire-Atlantique",
     template: "%s | Charpente Menuiserie Durand",
   },
   description:
-    "Artisans charpentiers et menuisiers à Missillac (Loire-Atlantique). Charpente traditionnelle, ossature bois, carport, terrasse, bardage. Intervention sur Pontchâteau, Nantes et toute la région. Devis gratuit.",
+    "Entreprise de charpente et menuiserie à Missillac, près de Pontchâteau, depuis 2020. Charpentier en Loire-Atlantique : charpente, ossature bois, carport, terrasse, bardage. Devis gratuit.",
   keywords: [
     // Services principaux
     "charpente",
@@ -28,13 +28,13 @@ export const rootMetadata: Metadata = {
     "aménagement combles",
     "menuiserie extérieure",
     "menuiserie générale",
-    // Géographie — primaire
+    // Géographie : primaire
     "missillac",
     "pontchateau",
     "pontchâteau",
     "loire-atlantique",
     "44",
-    // Géographie — secondaire
+    // Géographie : secondaire
     "nantes",
     "saint-nazaire",
     "la baule",
@@ -93,15 +93,15 @@ export const rootMetadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     url: appConfig.siteUrl,
-    title: "Charpente Menuiserie Durand | Missillac (44) | Loire-Atlantique",
+    title: "Charpente Menuiserie Durand | Charpentier à Missillac, Pontchâteau, Loire-Atlantique",
     description:
-      "Artisans charpentiers et menuisiers à Missillac (44). Charpente traditionnelle, ossature bois, carport, terrasse, bardage. Intervention sur Pontchâteau, Nantes et toute la région. Devis gratuit.",
+      "Charpentiers et menuisiers à Missillac (44), autour de Pontchâteau et jusqu'à Nantes. Charpente, ossature bois, carport, terrasse, bardage. Devis gratuit.",
     images: [
       {
-        url: "/assets/images/home.webp",
+        url: "/assets/images/home/hero-charpente.webp",
         width: 1200,
         height: 630,
-        alt: "Charpente Menuiserie Durand — Artisans à Missillac, Loire-Atlantique",
+        alt: "Charpente Menuiserie Durand, artisans à Missillac, Loire-Atlantique",
       },
     ],
     siteName: "Charpente Menuiserie Durand",
@@ -111,16 +111,12 @@ export const rootMetadata: Metadata = {
     title: "Charpente Menuiserie Durand | Missillac (44)",
     description:
       "Artisans charpentiers et menuisiers en Loire-Atlantique. Devis gratuit.",
-    images: ["/assets/images/home.webp"],
+    images: ["/assets/images/home/hero-charpente.webp"],
   },
   alternates: {
     canonical: appConfig.siteUrl,
   },
   other: {
-    // Meta tags read by browsers before any CSS exists: they cannot use a CSS variable, so the
-    // hex stays here (the value the site has always shipped, kept as it was)
-    "theme-color": "#e63322",
-    "msapplication-TileColor": "#e63322",
     "geo.region": "FR-44",
     "geo.placename": "Missillac, Loire-Atlantique",
     "geo.position": "47.4167;-2.1500",
@@ -130,23 +126,42 @@ export const rootMetadata: Metadata = {
 
 // JSON-LD: the company as a LocalBusiness (address, hours, areas served, reviews).
 // Serialised with serializeJsonLd() in app/layout.tsx.
+// Towns and areas the firm works in (schema.org areaServed of every service page)
+export const SERVICE_AREAS = ["Missillac", "Pontchâteau", "Nantes", "Loire-Atlantique"]
+
 export const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  // HomeAndConstructionBusiness: the most specific schema.org LocalBusiness type for a
+  // carpentry firm (search engines read it as a local trade business)
+  "@type": "HomeAndConstructionBusiness",
   "@id": `${appConfig.siteUrl}/#organization`,
   name: "Charpente Menuiserie Durand",
+  legalName: "Sarl Charpente Menuiserie Durand",
+  // What the firm does, in the words people search with (read by search engines and AI assistants)
+  knowsAbout: [
+    "Charpente traditionnelle",
+    "Charpente industrielle",
+    "Ossature bois",
+    "Extension ossature bois",
+    "Carport bois",
+    "Préau",
+    "Terrasse bois",
+    "Bardage bois",
+    "Solivage",
+    "Aménagement de combles",
+    "Menuiserie",
+  ],
   url: appConfig.siteUrl,
   logo: {
     "@type": "ImageObject",
-    url: `${appConfig.siteUrl}/assets/images/logo.png`,
+    url: `${appConfig.siteUrl}/assets/images/brand/logo-durand.png`,
     width: 230,
     height: 80,
   },
-  image: `${appConfig.siteUrl}/assets/images/home.webp`,
+  image: `${appConfig.siteUrl}/assets/images/home/hero-charpente.webp`,
   description:
-    "Artisans charpentiers et menuisiers spécialisés en charpente traditionnelle, ossature bois, menuiserie, carport, terrasse et bardage. Basés à Missillac (Loire-Atlantique), intervention sur Pontchâteau, Nantes, Saint-Nazaire et toute la région.",
-  foundingDate: "2004",
-  priceRange: "€€",
+    "SARL de charpente et menuiserie créée en 2020 à Missillac (Loire-Atlantique) : charpente traditionnelle et industrielle, ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries. Interventions autour de Pontchâteau, jusqu'à Nantes.",
+  foundingDate: "2020",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Z.A. la Pommeraie, Rue des Indes",
@@ -160,26 +175,21 @@ export const localBusinessSchema = {
     latitude: 47.4167,
     longitude: -2.15,
   },
-  hasMap: "https://maps.google.com/?q=Charpente+Menuiserie+Durand+Missillac",
+  // The firm's own Google Maps listing (same link as the reviews on the site)
+  hasMap: "https://www.google.com/maps?cid=1188859286864611050",
   telephone: "+33676508551",
   email: "charpente.menuiserie.durand@gmail.com",
   sameAs: [
     "https://www.facebook.com/profile.php?id=100063695462775",
     "https://www.instagram.com/charpentemenuiseriedurand/",
   ],
+  // Only the places the site itself states (home "Qui sommes-nous ?": Missillac, around
+  // Pontchâteau, as far as Nantes, Loire-Atlantique)
   areaServed: [
-    { "@type": "Place", name: "Missillac" },
-    { "@type": "Place", name: "Pontchâteau" },
-    { "@type": "Place", name: "Loire-Atlantique" },
-    { "@type": "Place", name: "Nantes" },
-    { "@type": "Place", name: "Saint-Nazaire" },
-    { "@type": "Place", name: "La Baule" },
-    { "@type": "Place", name: "Pornichet" },
-    { "@type": "Place", name: "Sud Bretagne" },
-    { "@type": "Place", name: "Besné" },
-    { "@type": "Place", name: "Crossac" },
-    { "@type": "Place", name: "Donges" },
-    { "@type": "Place", name: "Prinquiau" },
+    { "@type": "City", name: "Missillac" },
+    { "@type": "City", name: "Pontchâteau" },
+    { "@type": "City", name: "Nantes" },
+    { "@type": "AdministrativeArea", name: "Loire-Atlantique" },
   ],
   serviceType: [
     "Charpente traditionnelle",
@@ -264,7 +274,7 @@ export const websiteSchema = {
   url: appConfig.siteUrl,
   name: "Charpente Menuiserie Durand",
   description:
-    "Artisans charpentiers et menuisiers en Loire-Atlantique — Missillac, Pontchâteau, Nantes, Sud Bretagne",
+    "Charpentiers et menuisiers à Missillac, en Loire-Atlantique : autour de Pontchâteau, jusqu'à Nantes",
   publisher: {
     "@id": `${appConfig.siteUrl}/#organization`,
   },
