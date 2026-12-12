@@ -52,7 +52,7 @@ export const CONTACT_SECTION = {
   lead: "Obtenez un devis gratuit et personnalisé pour votre projet",
   hoursTitle: "Horaires",
   phoneSentence: "Nous sommes également joignables par téléphone au :",
-  formTitle: "Besoin d'un renseignement ? Laissez-nous un message !",
+  formTitle: "Besoin d'un renseignement\u00a0? Laissez-nous un message\u00a0!",
   // Dark panel next to the form
   infoTitle: "Nous joindre",
   emailLabel: "Email",

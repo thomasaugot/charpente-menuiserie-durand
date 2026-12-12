@@ -25,7 +25,7 @@ export function HomeServices() {
             trade) is one wide feature, photo left and text right; the other eight follow in
             four columns from lg (two on a tablet, one on a phone). Text always sits BELOW or
             BESIDE the photo, never over it. Square corners. */}
-        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+        <ul className="grid gap-x-8 gap-y-14 max-md:gap-y-3 md:grid-cols-2 lg:grid-cols-12">
           {HOME_SERVICES.map((service, index) => {
             const isFeature = index === 0
             return (
@@ -36,9 +36,9 @@ export function HomeServices() {
               >
                 <TransitionLink
                   href={service.endPoint}
-                  className={`keyboard-focus-ring group block ${isFeature ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : ""}`}
+                  className={`keyboard-focus-ring group block ${isFeature ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : "max-md:bg-paper max-md:flex max-md:items-center max-md:gap-4 max-md:p-3"}`}
                 >
-                  <div className={`relative overflow-hidden ${isFeature ? "aspect-[16/9] lg:col-span-7" : "aspect-[4/3]"}`}>
+                  <div className={`relative overflow-hidden ${isFeature ? "aspect-[16/9] lg:col-span-7" : "aspect-[4/3] max-md:aspect-square max-md:w-20 max-md:shrink-0"}`}>
                     <Image
                       src={service.image}
                       alt=""
@@ -50,18 +50,20 @@ export function HomeServices() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className={isFeature ? "lg:col-span-5" : ""}>
+                  <div className={isFeature ? "lg:col-span-5" : "max-md:min-w-0 max-md:flex-1"}>
                     <h3
-                      className={`${isFeature ? "text-heading" : "text-card-title"} text-text group-hover:text-primary-text mt-5 mb-2 transition-colors duration-200 ${isFeature ? "lg:mt-0 lg:mb-4" : ""}`}
+                      className={`${isFeature ? "text-heading" : "text-card-title"} text-text group-hover:text-primary-text mt-5 mb-2 transition-colors duration-200 ${isFeature ? "lg:mt-0 lg:mb-4" : "max-md:my-0"}`}
                     >
                       {service.title}
                     </h3>
-                    <p className={`${isFeature ? "text-lead" : "text-body"} text-text-muted mb-4`}>{service.description}</p>
-                    <span className="text-button font-display text-primary-text inline-flex items-center gap-2 transition-[gap] duration-200 group-hover:gap-3">
+                    <p className={`${isFeature ? "text-lead" : "text-body max-md:hidden"} text-text-muted mb-4`}>{service.description}</p>
+                    <span className={`text-button font-display text-primary-text inline-flex items-center gap-2 transition-[gap] duration-200 group-hover:gap-3 ${isFeature ? "" : "max-md:hidden"}`}>
                       {HOME_SERVICES_COPY.cardAction}
                       <IconArrowRight className="size-4 shrink-0" />
                     </span>
                   </div>
+                  {/* Phones: the compact row ends on an arrow instead of the "Découvrir" link */}
+                  {!isFeature && <IconArrowRight className="text-primary size-5 shrink-0 md:hidden" />}
                 </TransitionLink>
               </li>
             )

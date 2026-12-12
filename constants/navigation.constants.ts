@@ -56,9 +56,7 @@ export const NAV_TOP_BAR = {
 
 // Cards of the full-screen mobile menu
 export const MOBILE_MENU_COPY = {
-  contactTitle: "Contact direct",
-  callNote: "Appel direct",
-  hoursTitle: "Horaires",
+  servicesTitle: "Nos services",
   weekdays: "Lun - Ven",
   weekdayHours: "8h - 18h30",
   weekend: "Week-end",

@@ -34,7 +34,7 @@ import { IMAGE_BLUR_DATA_URL } from "@/constants/image-placeholder.constants"
 // (settle-zoom), the four text blocks lift in one after the other (stagger-item).
 export function HomeHero() {
   return (
-    <section id="home" aria-labelledby="home-title" className="relative flex min-h-svh w-full items-center px-6 lg:px-12">
+    <section id="home" aria-labelledby="home-title" className="relative flex min-h-svh w-full items-center px-6 max-lg:items-end lg:px-12">
       {/* The photo, full screen, and running further down on the left: its bottom fades out to
           white along a slope, so the fade ends around the hero's bottom on the right and up to
           16rem (6rem on phones) lower on the left, behind the framed team photo of
@@ -55,8 +55,9 @@ export function HomeHero() {
           blurDataURL={IMAGE_BLUR_DATA_URL}
           className="object-cover object-center"
         />
-        {/* White glow centred on the text block only: the edges and the right side of the photo stay clear */}
-        <div aria-hidden="true" className="bg-radial-[ellipse_at_50%_45%] from-paper/80 via-paper/55 via-45% to-paper/25 pointer-events-none absolute inset-0 lg:hidden" />
+        {/* Below lg only: the text sits at the bottom of the screen on a white fade rising from
+            the bottom, so the top of the photo (the frame) stays clear and readable */}
+        <div aria-hidden="true" className="bg-linear-to-t from-paper via-paper/90 via-55% to-paper/0 to-80% pointer-events-none absolute inset-0 lg:hidden" />
         <div
           aria-hidden="true"
           className="bg-radial-[ellipse_80%_75%_at_25%_42%] from-paper/85 via-paper/65 via-55% to-transparent pointer-events-none absolute inset-0 hidden lg:block"

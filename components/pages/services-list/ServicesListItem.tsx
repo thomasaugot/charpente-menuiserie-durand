@@ -20,7 +20,7 @@ export function ServicesListItem({ service, headingLevel = "h2" }: ServicesListI
       href={`/services/${service.slug}`}
       className="keyboard-focus-ring hover:bg-surface-2 group flex items-center gap-5 p-3 transition-colors duration-200"
     >
-      <div className="relative size-24 shrink-0 overflow-hidden lg:size-28">
+      <div className="relative size-24 shrink-0 overflow-hidden max-md:size-16 lg:size-28">
         <Image
           src={service.cover}
           alt=""
@@ -36,7 +36,7 @@ export function ServicesListItem({ service, headingLevel = "h2" }: ServicesListI
         <Heading className="text-card-title text-text group-hover:text-primary-text transition-colors duration-200">
           {service.title}
         </Heading>
-        <p className="text-body text-text-muted mt-1 line-clamp-2">{service.description}</p>
+        <p className="text-body text-text-muted mt-1 line-clamp-2 max-md:hidden">{service.description}</p>
       </div>
       <IconArrowRight className="text-primary size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
     </TransitionLink>

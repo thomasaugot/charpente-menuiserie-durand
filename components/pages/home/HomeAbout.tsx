@@ -16,7 +16,7 @@ import { HomeAboutMosaicPhoto } from "@/components/pages/home/HomeAboutMosaicPho
 // Entrance (run by HomeClient): the text slides in from the left, the photo rises in.
 export function HomeAbout() {
   return (
-    <section aria-labelledby="about-title" className="relative px-6 pt-8 pb-24 lg:px-12">
+    <section aria-labelledby="about-title" className="relative px-6 pt-8 pb-24 max-md:pb-16 lg:px-12">
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24">
         <div data-anim="scroll-reveal" className="invisible order-last lg:order-first">
