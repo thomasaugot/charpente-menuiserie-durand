@@ -1,0 +1,91 @@
+/* ─── theme.css ──────────────────────────────────────────────────────────────
+   Every design token of the site, each defined ONCE.
+   - @theme  : tokens that need a Tailwind utility (bg-primary, font-display, rounded-md...).
+   - :root   : tokens that must NOT create utilities (type scale, easing, z-index, layout).
+   This site has a single light theme, so there is no dark-mode block.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Colours — the real brand colours of Charpente Menuiserie Durand */
+  --color-bg:            #ffffff;   /* page background */
+  --color-surface:       #ffffff;   /* cards, panels */
+  --color-surface-2:     #f5f5f5;   /* subtle second surface (fields, hover) */
+  --color-border:        #d3d3d3;   /* hairlines and field borders */
+  --color-text:          #3b3b3b;   /* body text (the old "dark grey") */
+  --color-text-muted:    #6b6b6b;   /* secondary text, 5:1 on white */
+  --color-text-subtle:   #767676;   /* tertiary text, 4.5:1 on white */
+  --color-primary:       #f37139;   /* brand orange */
+  --color-primary-hover: #ea580c;   /* orange on hover */
+  --color-on-primary:    #ffffff;   /* text and icons ON a primary background */
+  --color-secondary:     #ffbf00;   /* brand yellow (stars, accents) */
+  --color-ink:           #000000;   /* pure black: gradients, deep overlays */
+  --color-paper:         #ffffff;   /* pure white: text on dark sections */
+  --color-danger:        #c62828;   /* form errors */
+  --color-success:       #1f7a3d;   /* form success */
+
+  /* Fonts — the CSS variables come from lib/fonts.ts (next/font/local) */
+  --font-sans:    var(--font-gotham), system-ui, sans-serif;       /* body: Gotham Nights */
+  --font-display: var(--font-dosis), system-ui, sans-serif;        /* headings, UI: Dosis */
+  --font-mono:    var(--font-roboto-mono), ui-monospace, monospace;
+
+  /* Radii — same values as Tailwind's own scale, which the site was designed with */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.375rem;
+  --radius-lg:   0.5rem;
+  --radius-xl:   0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows — Tailwind's own values for sm/md/lg, plus the three custom ones of the site */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-custom-light:  0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-custom-medium: 0 4px 8px rgba(0, 0, 0, 0.2);
+  --shadow-custom-dark:   0 8px 16px rgba(0, 0, 0, 0.4);
+
+  /* Soft shadows under the frosted-glass cards, the navbar pill and its dropdown */
+  --shadow-glass:       0 12px 32px rgba(0, 0, 0, 0.2);    /* contact cards, scrolled navbar */
+  --shadow-glass-soft:  0 10px 28px rgba(0, 0, 0, 0.16);   /* navbar pill at the top of the page */
+  --shadow-glass-faint: 0 10px 28px rgba(0, 0, 0, 0.12);   /* testimonial cards, Google widget */
+  --shadow-menu:        0 14px 36px rgba(0, 0, 0, 0.2);    /* services dropdown of the navbar */
+}
+
+:root {
+  /* Type scale — fluid, body never below 1rem on any screen */
+  --text-sm:      clamp(0.875rem, 0.85rem + 0.1vw,  0.9375rem);
+  --text-base:    clamp(1rem,     0.95rem + 0.2vw,  1.125rem);
+  --text-md:      clamp(1.0625rem,1rem + 0.4vw,     1.25rem);
+  --text-lg:      clamp(1.125rem, 1rem + 0.8vw,     1.375rem);
+  --text-xl:      clamp(1.25rem,  1rem + 1.2vw,     1.625rem);
+  --text-2xl:     clamp(1.5rem,   1.1rem + 2vw,     2.25rem);
+  --text-3xl:     clamp(1.875rem, 1.2rem + 3vw,     2.75rem);
+  --text-4xl:     clamp(2.25rem,  1.3rem + 4.5vw,   3.75rem);
+  --text-display: clamp(3rem,     1.5rem + 7vw,     6rem);
+  --font-weight-regular: 400; --font-weight-medium: 500;
+  --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900;
+  --leading-tight: 1.15; --leading-snug: 1.35; --leading-normal: 1.6; --leading-loose: 1.8;
+  --tracking-tight: -0.03em; --tracking-normal: 0em; --tracking-wide: 0.05em; --tracking-widest: 0.15em;
+
+  /* Easing and durations */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+  --duration-fast: 150ms; --duration-normal: 300ms; --duration-slow: 500ms;
+
+  /* Layout — read by accessibility.css (scroll-padding-top) and by ScrollContext (the offset
+     of section links). Menu links and #hash links land the section this far below the top of
+     the window, which is what react-scroll's offset did before: -60px on phones, -40px on
+     large screens. The floating pill (top-5 + h-16 = 5.25rem) is lower than 40px, but every
+     section opens with at least 5rem of its own top padding, so titles are never covered. */
+  --navbar-height: 3.75rem;
+
+  /* Z-index — named classes live in base.css (.z-nav, .z-loader...). The loader MUST be the highest. */
+  --z-drawer-backdrop: 40; --z-drawer: 50; --z-dropdown: 60;
+  --z-modal: 70; --z-picker: 75; --z-overlay: 80; --z-toast: 90;
+  --z-nav: 100; --z-loader: 110;
+}
+
+/* Large screens: the floating pill navbar replaces the phone logo + round button */
+@media (min-width: 1024px) {
+  :root { --navbar-height: 2.5rem; }
+}
