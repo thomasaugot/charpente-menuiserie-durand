@@ -4,7 +4,8 @@ import type { ServiceProject } from "@/types/service"
 // each folder named the job, its material and its year (e.g. "Terrasse_Cumaru_2020"). Only
 // those facts are used here, nothing invented. Photos were matched to this site's files by
 // image fingerprint. Keyed by service slug, most recent job first. A service with no entry
-// (préau, solivage porteur) simply shows no "Nos chantiers" section.
+// (préau) simply shows no "Nos chantiers" section. The two 2026 jobs come from the firm's
+// own Facebook posts (December 2026): titles taken from their captions.
 export const SERVICE_PROJECTS: Record<string, ServiceProject[]> = {
   "amenagement-des-combles": [
     { title: "Charpente industrielle avec zone aménageable", year: 2021, images: [
@@ -18,6 +19,12 @@ export const SERVICE_PROJECTS: Record<string, ServiceProject[]> = {
     ] },
   ],
   "bardage": [
+    { title: "Extension ossature bois, bardage Fiberdeck et ouverture Kline", year: 2026, images: [
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-24.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-25.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-26.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-27.webp",
+    ] },
     { title: "Bardage d'une maison ossature bois", year: 2024, images: [
       "/assets/images/bardage/bardage-08.webp",
       "/assets/images/bardage/bardage-09.webp",
@@ -84,6 +91,12 @@ export const SERVICE_PROJECTS: Record<string, ServiceProject[]> = {
     ] },
   ],
   "charpente-traditionelle": [
+    { title: "Charpente neuve, solivage porteur et deux lucarnes en bois exotique", year: 2026, images: [
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-52.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-53.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-54.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-55.webp",
+    ] },
     { title: "Charpente traditionnelle", year: 2024, images: [
       "/assets/images/charpente-traditionnelle/charpente-traditionnelle-08.webp",
       "/assets/images/charpente-traditionnelle/charpente-traditionnelle-09.webp",
@@ -102,6 +115,12 @@ export const SERVICE_PROJECTS: Record<string, ServiceProject[]> = {
     ] },
   ],
   "extension-ou-maison-ossature": [
+    { title: "Extension ossature bois, bardage Fiberdeck et ouverture Kline", year: 2026, images: [
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-24.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-25.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-26.webp",
+      "/assets/images/extension-maison-ossature/extension-maison-ossature-27.webp",
+    ] },
     { title: "Agrandissement en ossature bois", year: 2025, images: [
       "/assets/images/extension-maison-ossature/extension-maison-ossature-10.webp",
       "/assets/images/extension-maison-ossature/extension-maison-ossature-11.webp",
@@ -123,6 +142,15 @@ export const SERVICE_PROJECTS: Record<string, ServiceProject[]> = {
       "/assets/images/extension-maison-ossature/extension-maison-ossature-21.webp",
       "/assets/images/extension-maison-ossature/extension-maison-ossature-22.webp",
       "/assets/images/extension-maison-ossature/extension-maison-ossature-23.webp",
+    ] },
+  ],
+  // Posted by the firm on Facebook, December 2026
+  "solivage-porteur": [
+    { title: "Charpente neuve, solivage porteur et deux lucarnes en bois exotique", year: 2026, images: [
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-52.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-53.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-54.webp",
+      "/assets/images/charpente-traditionnelle/charpente-traditionnelle-55.webp",
     ] },
   ],
   "menuiserie-exterieure": [

@@ -36,3 +36,8 @@ export function filterRealisations(realisations: Realisation[], serviceSlug: str
   if (!serviceSlug) return realisations
   return realisations.filter((job) => job.services.some((service) => service.slug === serviceSlug))
 }
+
+// The most recent jobs, for the home page's "Nos dernières réalisations" (newest first)
+export function latestRealisations(count: number): Realisation[] {
+  return allRealisations().slice(0, count)
+}

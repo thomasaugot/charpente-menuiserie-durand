@@ -35,16 +35,6 @@ export interface HomeService {
   endPoint: string
 }
 
-// One job of the "Nos dernières réalisations" section
-export interface HomeProject {
-  id: string
-  title: string
-  year: string
-  categories: string[]
-  // First photo = the large one, the next three = the thumbnails; all open in the lightbox
-  images: string[]
-}
-
 // The photo open in the lightbox of the projects section
 export interface ZoomedProjectPhoto {
   projectIndex: number

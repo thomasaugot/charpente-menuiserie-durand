@@ -6,10 +6,11 @@ import { useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { IconArrowRight } from "@/components/ui/Icons"
-import { HOME_PROJECTS, HOME_PROJECTS_COPY, PROJECT_THUMB_COUNT } from "@/constants/home-projects.constants"
+import { HOME_PROJECT_COUNT, HOME_PROJECTS_COPY, PROJECT_THUMB_COUNT } from "@/constants/home-projects.constants"
 import { IMAGE_BLUR_DATA_URL } from "@/constants/image-placeholder.constants"
 import { HomeProjectsCarousel } from "@/components/pages/home/HomeProjectsCarousel"
 import type { ZoomedProjectPhoto } from "@/types/home"
+import { latestRealisations } from "@/utils/realisations"
 
 // The photo viewer only opens on demand: its own chunk (14-PERFORMANCE)
 const ImageLightbox = dynamic(() => import("@/components/ui/ImageLightbox").then((m) => m.ImageLightbox))
@@ -17,6 +18,9 @@ const ImageLightbox = dynamic(() => import("@/components/ui/ImageLightbox").then
 // "Nos dernières réalisations": three jobs, each a large photo with three thumbnails under it
 // and its title, categories and year below (no card box, square corners, like the services
 // grid). Any photo opens the job's photos in the lightbox. Then the whole gallery in a strip.
+// The latest jobs, taken from the réalisations so the home page follows new jobs by itself
+const HOME_PROJECTS = latestRealisations(HOME_PROJECT_COUNT)
+
 export function HomeProjects() {
   // The job and photo open in the lightbox, null while it is closed
   const [zoomed, setZoomed] = useState<ZoomedProjectPhoto | null>(null)
@@ -39,7 +43,7 @@ export function HomeProjects() {
             const hiddenCount = project.images.length - 1 - PROJECT_THUMB_COUNT
             return (
               <li
-                key={project.id}
+                key={project.title}
                 data-anim="scroll-reveal"
                 className="invisible"
               >
@@ -94,7 +98,7 @@ export function HomeProjects() {
 
                   <h3 className="text-card-title-sm text-text mb-1">{project.title}</h3>
                   <p className="text-body-sm font-display text-primary-text mb-3">
-                    {project.categories.join(", ")}, {project.year}
+                    {project.services.map((service) => service.title).join(", ")}, {project.year}
                   </p>
 
                   <div className="flex items-center justify-between">
