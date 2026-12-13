@@ -36,8 +36,8 @@ export const SOCIAL: SocialLinks = {
 // Update it here if it changes: the home hero shows it.
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=1188859286864611050";
 
-// Reassurance lines approved by the owner (free quote, ten-year insurance). Nothing else may
-// be promised here (no delays, zones or prices): every page shows these exact words.
+// Reassurance lines (free quote, ten-year insurance). ON HOLD, Dec 2026: shown nowhere until
+// the owner confirms both. Nothing else may be promised here (no delays, zones or prices).
 export const REASSURANCE = {
   // Contact section, above the submit button
   contactQuote: "Devis gratuit, sans engagement.",
@@ -51,7 +51,7 @@ export const REASSURANCE = {
 export const CONTACT_SECTION = {
   eyebrow: "Contactez-nous",
   title: "Un projet en tête ? Parlons-en !",
-  lead: "Obtenez un devis gratuit et personnalisé pour votre projet",
+  lead: "Obtenez un devis personnalisé pour votre projet",
   hoursTitle: "Horaires",
   phoneSentence: "Nous sommes également joignables par téléphone au :",
   formTitle: "Besoin d'un renseignement\u00a0? Laissez-nous un message\u00a0!",
@@ -67,9 +67,9 @@ export const CONTACT_SECTION = {
 
 // Search-engine and share-card copy of the /contact page
 export const CONTACT_METADATA = {
-  title: "Contact et devis gratuit | Charpente Menuiserie Durand, Missillac",
+  title: "Contact et demande de devis | Charpente Menuiserie Durand, Missillac",
   description:
-    "Contactez Charpente Menuiserie Durand à Missillac (44) : téléphone, email, adresse de l'atelier et formulaire de demande de devis gratuit.",
+    "Contactez Charpente Menuiserie Durand à Missillac (44) : téléphone, email, adresse de l'atelier et formulaire de demande de devis.",
   path: "/contact",
 }
 

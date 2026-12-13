@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
 import { TextArea } from "@/components/ui/TextArea"
 import { CONTACT_FORM_FIELDS, CONTACT_FORM_LABELS, CONTACT_FORM_LIMITS } from "@/constants/contact-form.constants"
-import { REASSURANCE } from "@/constants/contact.constants"
 import { useContactForm } from "@/hooks/useContactForm"
 
 // The contact form of the home page: name, phone, email, message. Sent through EmailJS.
@@ -78,10 +77,8 @@ export function HomeContactForm() {
         <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* Reassurance, approved by the owner: nothing else may be promised here */}
-      <p className="text-body-sm font-display mb-4">
-        {REASSURANCE.contactQuote} {REASSURANCE.contactInsurance}
-      </p>
+      {/* Reassurance line (REASSURANCE in contact.constants.ts) removed until the owner
+          confirms the free quote and the ten-year insurance (Dec 2026) */}
 
       <Button type="submit" size="md" loading={isSubmitting} className="font-display shadow-lg">
         {CONTACT_FORM_LABELS.submit}

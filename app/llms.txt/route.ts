@@ -19,7 +19,7 @@ export function GET() {
 
   const body = `# ${FIRM_NAME}
 
-> SARL de charpente et menuiserie créée en 2020 à Missillac (44780), en Loire-Atlantique. Interventions autour de Pontchâteau, jusqu'à Nantes et dans toute la région. Charpentes préparées à l'atelier, levées et posées par notre propre équipe. Devis gratuit, assurance décennale.
+> SARL de charpente et menuiserie créée en 2020 à Missillac (44780), en Loire-Atlantique. Interventions autour de Pontchâteau, jusqu'à Nantes et dans toute la région. Charpentes préparées à l'atelier, levées et posées par notre propre équipe.
 
 - Adresse : ${ADDRESS.full}
 - Téléphone : ${PHONE_DISPLAY}

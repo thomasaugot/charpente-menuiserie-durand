@@ -6,7 +6,6 @@ import { PhoneLink } from "@/components/ui/PhoneLink"
 import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { TransitionLink } from "@/components/ui/TransitionLink"
-import { REASSURANCE } from "@/constants/contact.constants"
 import { IMAGE_BLUR_DATA_URL } from "@/constants/image-placeholder.constants"
 import { SERVICE_PAGE_COPY } from "@/constants/service-page.constants"
 import { QUOTE_ACTION } from "@/constants/site.constants"
@@ -60,12 +59,8 @@ export function ServiceHero({ title, description, images, openZoom }: ServiceHer
               {QUOTE_ACTION.label}
             </ButtonLink>
             <PhoneLink className="text-lead text-text hover:text-primary-text gap-3 py-1" iconClassName="size-4 text-primary" />
-            {/* Reassurance next to the quote button and the phone number (approved by the
-                owner: free quote, ten-year insurance). Plain words, no badge, no separator. */}
-            <p className="text-body text-text-muted flex flex-wrap gap-x-5 gap-y-1">
-              <span>{REASSURANCE.quote}</span>
-              <span>{REASSURANCE.insurance}</span>
-            </p>
+            {/* Reassurance (REASSURANCE: free quote, ten-year insurance) removed until the
+                owner confirms it (Dec 2026) */}
           </div>
         </div>
 

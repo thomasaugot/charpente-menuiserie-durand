@@ -16,7 +16,7 @@ export const HERO_TITLE_LINE_2 = "et ossature bois"
 
 // The short paragraph under the title: what, where, and the two reassurances
 export const HERO_INTRO =
-  "Charpentes, extensions, terrasses et menuiseries sur mesure, posées par notre équipe en Loire-Atlantique. Devis gratuit, assurance décennale."
+  "Charpentes, extensions, terrasses et menuiseries sur mesure, posées par notre équipe en Loire-Atlantique."
 
 // The two actions: see the services (primary; the quote is already offered by the navbar), or
 // call straight away (secondary, this label + the number). Same label as the "Qui

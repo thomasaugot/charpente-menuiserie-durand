@@ -22,10 +22,10 @@ export const SERVICE_PAGE_COPY = {
 export const SERVICE_METADATA_COPY = {
   title: (service: string) => `${service} à Missillac, Pontchâteau, Loire-Atlantique`,
   description: (service: string) =>
-    `${service} par Charpente Menuiserie Durand, artisans à Missillac (44). Intervention sur Pontchâteau, Nantes et toute la Loire-Atlantique. Devis gratuit.`,
+    `${service} par Charpente Menuiserie Durand, artisans à Missillac (44). Intervention sur Pontchâteau, Nantes et toute la Loire-Atlantique.`,
   shareTitle: (service: string) => `${service}, Charpente Menuiserie Durand | Loire-Atlantique`,
   shareDescription: (service: string) =>
-    `${service} en Loire-Atlantique par Charpente Menuiserie Durand. Artisans basés à Missillac (44), interventions sur Pontchâteau, Nantes et toute la région. Devis gratuit.`,
+    `${service} en Loire-Atlantique par Charpente Menuiserie Durand. Artisans basés à Missillac (44), interventions sur Pontchâteau, Nantes et toute la région.`,
   // Added to every service page after its own keywords and the place names
   brandKeywords: ["charpente", "menuiserie", "durand"],
 }

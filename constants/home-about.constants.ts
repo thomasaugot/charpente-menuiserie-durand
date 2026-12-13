@@ -2,7 +2,7 @@ import type { HomeAboutPhoto } from "@/types/home"
 
 // Copy of the "Qui sommes-nous ?" section (components/pages/home/HomeAbout.tsx).
 // Only facts already stated elsewhere on the site: created in 2020, SARL, based Z.A. la
-// Pommeraie in Missillac, works around Pontchâteau and Nantes, ten trades, décennale, free quote.
+// Pommeraie in Missillac, works around Pontchâteau and Nantes, ten trades.
 // No delays, figures or prices (see the note in contact.constants.ts).
 export const HOME_ABOUT_COPY = {
   kicker: "Qui sommes-nous ?",

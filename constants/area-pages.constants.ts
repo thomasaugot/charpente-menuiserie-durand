@@ -26,13 +26,12 @@ export const AREA_PAGES: AreaPage[] = [
     name: "Loire-Atlantique",
     heading: "Charpentier en Loire-Atlantique",
     metaTitle: "Charpentier en Loire-Atlantique (44), charpente et menuiserie",
-    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44), autour de Pontchâteau et jusqu'à Nantes. Charpente, ossature bois, carport, terrasse, bardage. Devis gratuit.",
+    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44), autour de Pontchâteau et jusqu'à Nantes. Charpente, ossature bois, carport, terrasse, bardage.",
     lead: "SARL de charpente et menuiserie créée en 2020 à Missillac, en Loire-Atlantique.",
     paragraphs: [
       "Charpente Menuiserie Durand est installée Z.A. la Pommeraie, à Missillac. Nous intervenons autour de Pontchâteau, jusqu'à Nantes et dans toute la région.",
       "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
       "Particulier ou professionnel, vous gardez le même interlocuteur du devis à la pose. La charpente est préparée à l'atelier, puis levée et posée sur place par notre propre équipe.",
-      "Devis gratuit. Entreprise couverte par l'assurance décennale.",
     ],
     faq: [
       {
@@ -47,10 +46,6 @@ export const AREA_PAGES: AreaPage[] = [
         q: "Le devis est-il gratuit ?",
         a: "Oui, le devis est gratuit et sans engagement.",
       },
-      {
-        q: "Êtes-vous couverts par l'assurance décennale ?",
-        a: "Oui, l'entreprise est couverte par l'assurance décennale.",
-      },
     ],
     placeType: "AdministrativeArea",
   },
@@ -59,13 +54,12 @@ export const AREA_PAGES: AreaPage[] = [
     name: "Pontchâteau",
     heading: "Charpentier près de Pontchâteau",
     metaTitle: "Charpentier près de Pontchâteau, entreprise de charpente",
-    metaDescription: "Entreprise de charpente et menuiserie à Missillac, près de Pontchâteau : charpente, ossature bois, carport, terrasse, bardage, menuiseries. Devis gratuit.",
+    metaDescription: "Entreprise de charpente et menuiserie à Missillac, près de Pontchâteau : charpente, ossature bois, carport, terrasse, bardage, menuiseries.",
     lead: "Installés à Missillac, nous intervenons autour de Pontchâteau.",
     paragraphs: [
       "Charpente Menuiserie Durand est une SARL de charpente et menuiserie installée Z.A. la Pommeraie, à Missillac. Nous intervenons autour de Pontchâteau.",
       "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
       "Particulier ou professionnel, vous gardez le même interlocuteur du devis à la pose. La charpente est préparée à l'atelier, puis levée et posée sur place par notre propre équipe.",
-      "Devis gratuit. Entreprise couverte par l'assurance décennale.",
     ],
     faq: [
       {
@@ -80,10 +74,6 @@ export const AREA_PAGES: AreaPage[] = [
         q: "Le devis est-il gratuit ?",
         a: "Oui, le devis est gratuit et sans engagement.",
       },
-      {
-        q: "Êtes-vous couverts par l'assurance décennale ?",
-        a: "Oui, l'entreprise est couverte par l'assurance décennale.",
-      },
     ],
     placeType: "City",
   },
@@ -92,13 +82,12 @@ export const AREA_PAGES: AreaPage[] = [
     name: "Missillac",
     heading: "Charpentier à Missillac",
     metaTitle: "Charpentier à Missillac (44780)",
-    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44780), Z.A. la Pommeraie. Charpente, ossature bois, carport, terrasse, bardage, menuiseries. Devis gratuit.",
+    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44780), Z.A. la Pommeraie. Charpente, ossature bois, carport, terrasse, bardage, menuiseries.",
     lead: "Notre entreprise est installée 7\u00a0A impasse de la Brière, Z.A. La Pommeraie, à Missillac.",
     paragraphs: [
       "Charpente Menuiserie Durand est une SARL créée en 2020 à Missillac, en Loire-Atlantique.",
       "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
       "Particulier ou professionnel, vous gardez le même interlocuteur du devis à la pose. La charpente est préparée à l'atelier, puis levée et posée sur place par notre propre équipe.",
-      "Devis gratuit. Entreprise couverte par l'assurance décennale.",
     ],
     faq: [
       {
@@ -113,10 +102,6 @@ export const AREA_PAGES: AreaPage[] = [
         q: "Le devis est-il gratuit ?",
         a: "Oui, le devis est gratuit et sans engagement.",
       },
-      {
-        q: "Êtes-vous couverts par l'assurance décennale ?",
-        a: "Oui, l'entreprise est couverte par l'assurance décennale.",
-      },
     ],
     placeType: "City",
   },
@@ -125,13 +110,12 @@ export const AREA_PAGES: AreaPage[] = [
     name: "Nantes",
     heading: "Charpentier jusqu'à Nantes",
     metaTitle: "Charpentier jusqu'à Nantes, charpente et ossature bois",
-    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44), intervient jusqu'à Nantes : charpente, ossature bois, extension, carport, terrasse. Devis gratuit.",
+    metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44), intervient jusqu'à Nantes : charpente, ossature bois, extension, carport, terrasse.",
     lead: "Depuis Missillac, nous intervenons jusqu'à Nantes.",
     paragraphs: [
       "Charpente Menuiserie Durand est une SARL de charpente et menuiserie installée Z.A. la Pommeraie, à Missillac. Nous intervenons autour de Pontchâteau et jusqu'à Nantes.",
       "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
       "Particulier ou professionnel, vous gardez le même interlocuteur du devis à la pose. La charpente est préparée à l'atelier, puis levée et posée sur place par notre propre équipe.",
-      "Devis gratuit. Entreprise couverte par l'assurance décennale.",
     ],
     faq: [
       {
@@ -145,10 +129,6 @@ export const AREA_PAGES: AreaPage[] = [
       {
         q: "Le devis est-il gratuit ?",
         a: "Oui, le devis est gratuit et sans engagement.",
-      },
-      {
-        q: "Êtes-vous couverts par l'assurance décennale ?",
-        a: "Oui, l'entreprise est couverte par l'assurance décennale.",
       },
     ],
     placeType: "City",
