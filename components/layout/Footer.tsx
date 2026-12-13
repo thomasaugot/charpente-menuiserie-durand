@@ -47,6 +47,8 @@ export function Footer({ currentYear }: { currentYear: number }) {
                   <br />
                   {ADDRESS.street}
                   <br />
+                  {ADDRESS.zone}
+                  <br />
                   {ADDRESS.city}
                 </address>
               </div>

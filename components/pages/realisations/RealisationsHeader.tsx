@@ -44,10 +44,13 @@ export function RealisationsHeader({ filters, activeFilter, onFilter, shownCount
         </div>
       </div>
 
-      {/* White filter panel overlapping the band (negative margin) */}
-      <div className="relative -mt-16 px-6 pb-16 lg:-mt-20 lg:px-12">
-        <div data-anim="stagger-item" className="bg-paper shadow-raised invisible mx-auto max-w-7xl p-6 md:p-8">
-          <ul aria-label={REALISATIONS_COPY.filtersLabel} className="flex flex-wrap gap-2 max-md:-mx-6 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-6 max-md:[scrollbar-width:none]">
+      {/* White filter panel overlapping the band (negative margin).
+          Phones (below md): the panel spans the full screen width and the filters scroll
+          sideways inside it right to the screen edge. A panel with side margins cut the row
+          off in the middle of the screen, which read as broken. */}
+      <div className="relative -mt-16 px-6 pb-16 max-md:px-0 lg:-mt-20 lg:px-12">
+        <div data-anim="stagger-item" className="bg-paper shadow-raised invisible mx-auto max-w-7xl p-6 max-md:px-0 max-md:py-5 md:p-8">
+          <ul aria-label={REALISATIONS_COPY.filtersLabel} className="flex flex-wrap gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-6 max-md:[scrollbar-width:none]">
             <li className="max-md:shrink-0">
               <Button
                 variant="bare"

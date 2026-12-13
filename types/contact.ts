@@ -1,6 +1,9 @@
 // Postal address of the company.
 export interface Address {
+  // Number and street
   street: string
+  // Business zone (Z.A.), shown on its own line
+  zone: string
   city: string
   full: string
 }

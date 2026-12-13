@@ -93,7 +93,7 @@ export const AREA_PAGES: AreaPage[] = [
     heading: "Charpentier à Missillac",
     metaTitle: "Charpentier à Missillac (44780)",
     metaDescription: "Charpente Menuiserie Durand, charpentiers et menuisiers à Missillac (44780), Z.A. la Pommeraie. Charpente, ossature bois, carport, terrasse, bardage, menuiseries. Devis gratuit.",
-    lead: "Notre entreprise est installée Z.A. la Pommeraie, rue des Indes, à Missillac.",
+    lead: "Notre entreprise est installée 7\u00a0A impasse de la Brière, Z.A. La Pommeraie, à Missillac.",
     paragraphs: [
       "Charpente Menuiserie Durand est une SARL créée en 2020 à Missillac, en Loire-Atlantique.",
       "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
@@ -103,7 +103,7 @@ export const AREA_PAGES: AreaPage[] = [
     faq: [
       {
         q: "Où se trouve votre entreprise ?",
-        a: "Z.A. la Pommeraie, rue des Indes, 44780 Missillac. Nous sommes joignables du lundi au vendredi, de 8h00 à 18h30.",
+        a: "7\u00a0A Impasse de la Brière, Z.A. La Pommeraie, 44780 Missillac. Nous sommes joignables du lundi au vendredi, de 8h00 à 18h30.",
       },
       {
         q: "Quels travaux réalisez-vous ?",

@@ -55,9 +55,14 @@ export function LightboxViewer({ dialogId, images, activeIndex, altPrefix, onCha
         </Button>
       </div>
 
-      {/* Photo area (swipe zone) */}
+      {/* Photo area (swipe zone).
+          Phones (below md): the photo runs edge to edge and the arrows sit in a strip under it
+          (pb-18 keeps that strip free), because side padding for the arrows shrank landscape
+          photos to a thin band. From md up: arrows on the photo's sides, as before.
+          The arrows are centred with flex, never translate: GSAP rewrites transform on the
+          lightbox-chrome elements, so a translate class could not be changed per breakpoint. */}
       <div className="relative flex-1 overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        <div data-anim="lightbox-photo" className="invisible absolute inset-0 px-17 py-2 md:px-20 lg:px-28">
+        <div data-anim="lightbox-photo" className="invisible absolute inset-0 px-0 py-2 max-md:pb-18 md:px-20 lg:px-28">
           <div className="relative h-full w-full">
             <Image
               src={images[activeIndex]}
@@ -73,7 +78,7 @@ export function LightboxViewer({ dialogId, images, activeIndex, altPrefix, onCha
           </div>
         </div>
 
-        <div data-anim="lightbox-chrome" className="invisible absolute top-1/2 left-3 z-10 -translate-y-1/2 lg:left-8">
+        <div data-anim="lightbox-chrome" className="invisible absolute top-0 bottom-0 left-3 z-10 flex items-center max-md:top-auto max-md:bottom-3 lg:left-8">
           <Button
             variant="bare"
             size="none"
@@ -85,7 +90,7 @@ export function LightboxViewer({ dialogId, images, activeIndex, altPrefix, onCha
             <IconChevronLeft className="size-5 shrink-0" />
           </Button>
         </div>
-        <div data-anim="lightbox-chrome" className="invisible absolute top-1/2 right-3 z-10 -translate-y-1/2 lg:right-8">
+        <div data-anim="lightbox-chrome" className="invisible absolute top-0 bottom-0 right-3 z-10 flex items-center max-md:top-auto max-md:bottom-3 lg:right-8">
           <Button
             variant="bare"
             size="none"

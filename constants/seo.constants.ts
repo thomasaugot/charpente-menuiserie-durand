@@ -58,6 +58,10 @@ export const rootMetadata: Metadata = {
     "menuiserie nantes",
     "menuiserie pontchateau",
     "charpentier missillac",
+    "charpentier pontchateau",
+    "entreprise charpente pontchateau",
+    "charpentier loire atlantique",
+    "charpentier nantes",
     "charpentier 44",
     "artisan charpentier loire-atlantique",
     "artisan menuisier loire-atlantique",
@@ -119,8 +123,8 @@ export const rootMetadata: Metadata = {
   other: {
     "geo.region": "FR-44",
     "geo.placename": "Missillac, Loire-Atlantique",
-    "geo.position": "47.4167;-2.1500",
-    ICBM: "47.4167, -2.1500",
+    "geo.position": "47.466477;-2.154207",
+    ICBM: "47.466477, -2.154207",
   },
 };
 
@@ -164,17 +168,21 @@ export const localBusinessSchema = {
   foundingDate: "2020",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Z.A. la Pommeraie, Rue des Indes",
+    streetAddress: "7 A Impasse de la Brière, Z.A. La Pommeraie",
     addressLocality: "Missillac",
     addressRegion: "Loire-Atlantique",
     postalCode: "44780",
     addressCountry: "FR",
   },
+  // Taken from the firm's Google Maps pin (Dec 2026); keep in step with geo.position above
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 47.4167,
-    longitude: -2.15,
+    latitude: 47.466477,
+    longitude: -2.154207,
   },
+  // The manager, as named by clients in their Google reviews (helps search engines and AI
+  // assistants tie the firm to its people)
+  founder: { "@type": "Person", name: "Melvyn Durand", jobTitle: "Gérant" },
   // The firm's own Google Maps listing (same link as the reviews on the site)
   hasMap: "https://www.google.com/maps?cid=1188859286864611050",
   telephone: "+33676508551",

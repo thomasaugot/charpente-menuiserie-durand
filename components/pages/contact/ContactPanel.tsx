@@ -44,6 +44,8 @@ export function ContactPanel({ formHeadingLevel = "h3", overBrick = false }: Con
         <p className="text-body text-text">
           {ADDRESS.street}
           <br />
+          {ADDRESS.zone}
+          <br />
           {ADDRESS.city}
         </p>
 

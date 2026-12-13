@@ -10,9 +10,11 @@ export const EMAIL = "charpente.menuiserie.durand@gmail.com";
 
 // Postal address of the workshop.
 export const ADDRESS: Address = {
-  street: "Z.A. la Pommeraie, Rue des Indes",
+  // \u00a0 keeps "7 A" together when the line wraps
+  street: "7\u00a0A Impasse de la Brière",
+  zone: "Z.A. La Pommeraie",
   city: "44780 Missillac",
-  full: "Z.A. la Pommeraie, Rue des Indes, 44780 Missillac",
+  full: "7\u00a0A Impasse de la Brière, Z.A. La Pommeraie, 44780 Missillac",
 };
 
 // Opening hours, grouped (weekdays / weekend). One time format on the whole site: "8h00 - 18h30".
