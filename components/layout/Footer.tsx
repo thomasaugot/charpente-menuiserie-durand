@@ -11,8 +11,9 @@ import {
   FOOTER_HOURS,
   FOOTER_LEGAL_LINKS,
   FOOTER_TITLES,
+  FOOTER_ZONE_SENTENCE,
 } from "@/constants/footer.constants"
-import { AREA_PAGES } from "@/constants/area-pages.constants"
+import { FOOTER_AREA_PAGES } from "@/constants/area-pages.constants"
 import { NAV_LABELS, navItems } from "@/constants/navigation.constants"
 import { FIRM_LEGAL_NAME, FIRM_NAME, NEW_TAB_NOTE } from "@/constants/site.constants"
 
@@ -25,7 +26,8 @@ const FOOTER_LINK_CLASSES = "keyboard-focus-ring font-display text-paper hover:t
 // Site footer, the same as the previous site (cmdurand-2.0), on the dark charcoal ground:
 // - From lg, two halves. Left: the firm name in orange, then address, phone and email, each
 //   with an orange icon. Right, in two columns: "Navigation" (the home page sections) and
-//   "Horaires d'ouverture" (weekdays / weekend) with "Zone d'intervention" under it.
+//   "Horaires d'ouverture" (weekdays / weekend).
+//   Under the hours, "Zone d'intervention": one sentence and the four main local pages.
 // - Bottom: copyright and credit on the left, legal links on the right, plus the site's
 //   reduced-motion switch (05-ANIMATIONS, layer 2).
 // Differences from 2.0, on purpose: no divider lines (house rule: space only), every text at
@@ -75,7 +77,7 @@ export function Footer({ currentYear }: { currentYear: number }) {
               </ul>
             </nav>
 
-            {/* Hours and area served */}
+            {/* Opening hours and area served */}
             <div data-anim="scroll-reveal-columns" className="invisible">
               <h3 className={COLUMN_TITLE_CLASSES}>{FOOTER_TITLES.hours}</h3>
               <dl className="flex flex-col gap-4">
@@ -87,9 +89,13 @@ export function Footer({ currentYear }: { currentYear: number }) {
                 ))}
               </dl>
 
+              {/* Area served: one short sentence, then links to the four main local pages
+                  (the same four as before). Each local page links to all the others in its
+                  "Nos autres secteurs" list, so every town page stays reachable. */}
               <h3 className={`${COLUMN_TITLE_CLASSES} mt-10`}>{FOOTER_TITLES.zone}</h3>
+              <p className="text-lead font-display text-paper/80 mb-4">{FOOTER_ZONE_SENTENCE}</p>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {AREA_PAGES.map((area) => (
+                {FOOTER_AREA_PAGES.map((area) => (
                   <li key={area.slug}>
                     <TransitionLink href={`/charpentier/${area.slug}`} className={`${FOOTER_LINK_CLASSES} text-lead`}>
                       {area.name}
@@ -100,6 +106,7 @@ export function Footer({ currentYear }: { currentYear: number }) {
             </div>
           </div>
         </div>
+
 
         {/* Bottom bar, set apart by space only */}
         <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">

@@ -5,7 +5,7 @@ import { services, slugs } from "@/constants/services.constants"
 
 const BASE_URL = appConfig.siteUrl
 // Date of the last content update, shown to search engines
-const LAST_BUILD = new Date("2026-12-12")
+const LAST_BUILD = new Date("2026-12-13")
 
 // /sitemap.xml: home, contact, services, réalisations, one entry per service (with its photos),
 // the local pages, then the two legal pages
@@ -19,12 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   // Local pages (/charpentier/<slug>): high priority, they answer "charpentier <place>"
-  const areaEntries: MetadataRoute.Sitemap = AREA_PAGES.map((area) => ({
-    url: `${BASE_URL}/charpentier/${area.slug}`,
-    lastModified: LAST_BUILD,
-    changeFrequency: "monthly",
-    priority: 0.9,
-  }))
+  const areaEntries: MetadataRoute.Sitemap = [
+    ...AREA_PAGES.map((area) => ({
+      url: `${BASE_URL}/charpentier/${area.slug}`,
+      lastModified: LAST_BUILD,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+  ]
 
   return [
     {

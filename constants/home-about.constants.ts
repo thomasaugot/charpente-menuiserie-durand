@@ -2,13 +2,13 @@ import type { HomeAboutPhoto } from "@/types/home"
 
 // Copy of the "Qui sommes-nous ?" section (components/pages/home/HomeAbout.tsx).
 // Only facts already stated elsewhere on the site: created in 2020, SARL, based Z.A. la
-// Pommeraie in Missillac, works around Pontchâteau and Nantes, ten trades.
+// Pommeraie in Missillac, works around Pontchâteau and Nantes, ten trades, décennale, free quote.
 // No delays, figures or prices (see the note in contact.constants.ts).
 export const HOME_ABOUT_COPY = {
   kicker: "Qui sommes-nous ?",
   title: "Une équipe de charpentiers à Missillac, depuis 2020",
   paragraphs: [
-    "Charpente Menuiserie Durand est une SARL créée en 2020 à Missillac, en Loire-Atlantique. Nous sommes installés Z.A. la Pommeraie et nous intervenons autour de Pontchâteau, jusqu'à Nantes et dans toute la région.",
+    "Charpente Menuiserie Durand est une SARL créée en 2020 à Missillac, en Loire-Atlantique. Nous sommes installés Z.A. la Pommeraie et nous intervenons partout en Loire-Atlantique et dans le Morbihan, à environ une heure de l'atelier.",
     "Nous travaillons le bois sous toutes ses formes : charpentes traditionnelles et industrielles, extensions et maisons à ossature bois, aménagement de combles, solivage, bardage, carports, préaux, terrasses et menuiseries.",
     "Particulier ou professionnel, vous gardez le même interlocuteur du devis à la pose. La charpente est préparée à l'atelier, puis levée et posée sur place par notre propre équipe.",
   ],

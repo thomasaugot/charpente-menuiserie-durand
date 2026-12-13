@@ -23,4 +23,6 @@ export interface AreaPage {
   faq: AreaFaq[]
   // schema.org type of the place: a town (City) or the department (AdministrativeArea)
   placeType: "City" | "AdministrativeArea"
+  // Department the place is in
+  department: "Loire-Atlantique" | "Morbihan"
 }

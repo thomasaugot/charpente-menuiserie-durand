@@ -34,3 +34,7 @@ export const FOOTER_CREDIT = {
   name: "Thomas Augot",
   href: "https://www.helloimtom.dev/fr",
 }
+
+// One short line under "Zone d'intervention" (the owner's zone, Dec 2026: about one hour
+// around Missillac, from the Saint-Nazaire peninsula to Vannes)
+export const FOOTER_ZONE_SENTENCE = "Toute la Loire-Atlantique et le Morbihan."

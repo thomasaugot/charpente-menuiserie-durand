@@ -62,6 +62,25 @@ export const rootMetadata: Metadata = {
     "entreprise charpente pontchateau",
     "charpentier loire atlantique",
     "charpentier nantes",
+    "charpentier saint-nazaire",
+    "charpentier la baule",
+    "charpentier savenay",
+    "charpentier la roche-bernard",
+    "charpentier vannes",
+    "charpentier questembert",
+    "charpentier nivillac",
+    "charpentier presqu'île guérandaise",
+    "charpentier morbihan",
+    "sainte-anne-sur-brivet",
+    "savenay",
+    "campbon",
+    "le pouliguen",
+    "nivillac",
+    "la roche-bernard",
+    "arzal",
+    "billiers",
+    "questembert",
+    "vannes",
     "charpentier 44",
     "artisan charpentier loire-atlantique",
     "artisan menuisier loire-atlantique",
@@ -130,8 +149,11 @@ export const rootMetadata: Metadata = {
 
 // JSON-LD: the company as a LocalBusiness (address, hours, areas served, reviews).
 // Serialised with serializeJsonLd() in app/layout.tsx.
-// Towns and areas the firm works in (schema.org areaServed of every service page)
-export const SERVICE_AREAS = ["Missillac", "Pontchâteau", "Nantes", "Loire-Atlantique"]
+// Towns the firm works in, as listed by the owner (Dec 2026): about one hour around
+// Missillac, the Saint-Nazaire peninsula and close to Nantes. Used for schema.org areaServed
+// (company and every service page).
+export const WORK_TOWNS = ["Missillac", "Pontchâteau", "Sainte-Anne-sur-Brivet", "Besné", "Savenay", "Campbon", "Saint-Nazaire", "Pornichet", "La Baule", "Le Pouliguen", "Nivillac", "La Roche-Bernard", "Arzal", "Billiers", "Questembert", "Vannes"]
+export const SERVICE_AREAS = [...WORK_TOWNS, "Nantes", "Loire-Atlantique", "Morbihan"]
 
 export const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -191,13 +213,12 @@ export const localBusinessSchema = {
     "https://www.facebook.com/profile.php?id=100063695462775",
     "https://www.instagram.com/charpentemenuiseriedurand/",
   ],
-  // Only the places the site itself states (home "Qui sommes-nous ?": Missillac, around
-  // Pontchâteau, as far as Nantes, Loire-Atlantique)
+  // The owner's own list of towns (WORK_TOWNS), plus Nantes and the two departments
   areaServed: [
-    { "@type": "City", name: "Missillac" },
-    { "@type": "City", name: "Pontchâteau" },
+    ...WORK_TOWNS.map((name) => ({ "@type": "City", name })),
     { "@type": "City", name: "Nantes" },
     { "@type": "AdministrativeArea", name: "Loire-Atlantique" },
+    { "@type": "AdministrativeArea", name: "Morbihan" },
   ],
   serviceType: [
     "Charpente traditionnelle",

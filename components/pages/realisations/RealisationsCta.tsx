@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { IconArrowRight } from "@/components/ui/Icons"
 import { PhoneLink } from "@/components/ui/PhoneLink"
+import { REASSURANCE } from "@/constants/contact.constants"
 import { REALISATIONS_CTA } from "@/constants/realisations.constants"
 import { QUOTE_ACTION } from "@/constants/site.constants"
 
@@ -32,7 +33,10 @@ export function RealisationsCta() {
               iconClassName="size-4 text-primary"
             />
           </div>
-          {/* Reassurance (REASSURANCE) removed until the owner confirms it (Dec 2026) */}
+          <p className="text-body text-text-muted flex flex-wrap gap-x-6 gap-y-1">
+            <span>{REASSURANCE.quote}</span>
+            <span>{REASSURANCE.insurance}</span>
+          </p>
         </div>
       </div>
     </section>
